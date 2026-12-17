@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-16T19:52:19+08:00",
-  "as_of_date": "2026-12-16",
+  "generated_at": "2026-12-17T14:22:35+08:00",
+  "as_of_date": "2026-12-17",
   "a_share_trading_day": true,
   "skip_reason": "",
   "us_indices": [
     {
       "symbol": "^GSPC",
-      "as_of": "2026-12-14",
-      "price": 6984.580078125,
-      "daily_change_pct": -1.1546544259772085,
-      "return_5d": -3.294685244394824,
-      "return_20d": -7.631777764863134,
-      "ma20": 7238.687451171875,
+      "as_of": "2026-12-16",
+      "price": 6974.080078125,
+      "daily_change_pct": 1.1695159998657,
+      "return_5d": -3.91274475131298,
+      "return_20d": -4.992142498655494,
+      "ma20": 7194.208471679687,
       "above_ma20": false,
-      "volume_ratio_5_20": 1.0263251824846826,
+      "volume_ratio_5_20": 1.0652733598219597,
       "source": "Yahoo Finance chart",
       "name": "标普500",
       "a_share_proxy": "沪深300",
@@ -21,14 +21,14 @@
     },
     {
       "symbol": "^IXIC",
-      "as_of": "2026-12-14",
-      "price": 23308.75,
-      "daily_change_pct": -1.1837010339291854,
-      "return_5d": -2.171108093724927,
-      "return_20d": -7.270448500633653,
-      "ma20": 24018.90009765625,
+      "as_of": "2026-12-16",
+      "price": 23448.5,
+      "daily_change_pct": 1.4804118036680025,
+      "return_5d": -2.5552554853714327,
+      "return_20d": -3.616684827736638,
+      "ma20": 23904.73955078125,
       "above_ma20": false,
-      "volume_ratio_5_20": 0.965199121661699,
+      "volume_ratio_5_20": 0.9968596266803474,
       "source": "Yahoo Finance chart",
       "name": "纳斯达克",
       "a_share_proxy": "创业板指",
@@ -36,14 +36,14 @@
     },
     {
       "symbol": "^DJI",
-      "as_of": "2026-12-14",
-      "price": 48499.55078125,
-      "daily_change_pct": -1.0089589475981264,
-      "return_5d": -3.810066196269568,
-      "return_20d": -7.3508692241973765,
-      "ma20": 50192.6345703125,
+      "as_of": "2026-12-16",
+      "price": 47916.421875,
+      "daily_change_pct": 0.42526770497646194,
+      "return_5d": -5.555810487731794,
+      "return_20d": -5.600930615406064,
+      "ma20": 49855.7515625,
       "above_ma20": false,
-      "volume_ratio_5_20": 0.8372650782130444,
+      "volume_ratio_5_20": 0.9281542320941424,
       "source": "Yahoo Finance chart",
       "name": "道琼斯",
       "a_share_proxy": "上证指数",
@@ -58,97 +58,97 @@
       "us_rows": [
         {
           "symbol": "NVDA",
-          "daily_change_pct": -3.06594218626276,
-          "return_5d": -5.5398430817648165,
+          "daily_change_pct": 3.4054667983753673,
+          "return_5d": -7.18265925225734,
           "error": null
         },
         {
           "symbol": "AMD",
-          "daily_change_pct": -2.8028930269134555,
-          "return_5d": -4.709697526516454,
+          "daily_change_pct": 9.29796360364743,
+          "return_5d": 3.7912540532410333,
           "error": null
         },
         {
           "symbol": "AVGO",
-          "daily_change_pct": -0.7639660116986358,
-          "return_5d": 12.217134210350533,
+          "daily_change_pct": 3.066146619364063,
+          "return_5d": 14.00575220231639,
           "error": null
         },
         {
           "symbol": "MSFT",
-          "daily_change_pct": -2.664181565124202,
-          "return_5d": -6.624943715809395,
+          "daily_change_pct": 0.0023704095988286156,
+          "return_5d": -7.774794156812714,
           "error": null
         },
         {
           "symbol": "GOOGL",
-          "daily_change_pct": -0.8406210579570583,
-          "return_5d": -7.353606833052783,
+          "daily_change_pct": 1.3063154892424267,
+          "return_5d": -5.854041213526806,
           "error": null
         },
         {
           "symbol": "META",
-          "daily_change_pct": -4.102774624670746,
-          "return_5d": 1.3126405445694544,
+          "daily_change_pct": 3.069695819000673,
+          "return_5d": 4.106453143750688,
           "error": null
         },
         {
           "symbol": "AMZN",
-          "daily_change_pct": 0.35262862704572573,
-          "return_5d": -0.7756780420545062,
+          "daily_change_pct": -0.231196174251036,
+          "return_5d": -2.8188681230580714,
           "error": null
         }
       ],
-      "avg_us_change": -1.9839642636544477,
+      "avg_us_change": 2.845251794996821,
       "a_share_rows": [
         {
           "code": "300308",
           "name": "中际旭创",
           "role": "光模块核心",
-          "prev_close": 418.18,
-          "change_pct": 6.41
+          "prev_close": 445.0,
+          "change_pct": 2.21
         },
         {
           "code": "300502",
           "name": "新易盛",
           "role": "光模块核心",
-          "prev_close": 189.0,
-          "change_pct": 5.37
+          "prev_close": 199.15,
+          "change_pct": 1.44
         },
         {
           "code": "688008",
           "name": "澜起科技",
           "role": "服务器互连",
-          "prev_close": 140.3,
-          "change_pct": 4.38
+          "prev_close": 146.45,
+          "change_pct": 2.16
         },
         {
           "code": "002463",
           "name": "沪电股份",
           "role": "高端PCB",
-          "prev_close": 77.83,
-          "change_pct": 2.18
+          "prev_close": 79.53,
+          "change_pct": 3.73
         },
         {
           "code": "600183",
           "name": "生益科技",
           "role": "覆铜板",
-          "prev_close": 63.82,
-          "change_pct": 1.19
+          "prev_close": 64.58,
+          "change_pct": 3.28
         },
         {
           "code": "300476",
           "name": "胜宏科技",
           "role": "PCB",
-          "prev_close": 128.54,
-          "change_pct": 0.61
+          "prev_close": 129.33,
+          "change_pct": 1.56
         },
         {
           "code": "002916",
           "name": "深南电路",
           "role": "高端PCB",
-          "prev_close": 221.27,
-          "change_pct": -3.16
+          "prev_close": 214.28,
+          "change_pct": 2.03
         }
       ]
     },
@@ -159,53 +159,53 @@
       "us_rows": [
         {
           "symbol": "MP",
-          "daily_change_pct": -3.491341351741184,
-          "return_5d": -9.381664218597606,
+          "daily_change_pct": -1.9891496122414254,
+          "return_5d": -16.034079932535118,
           "error": null
         },
         {
           "symbol": "FCX",
-          "daily_change_pct": -4.42790379249961,
-          "return_5d": -7.156456168083658,
+          "daily_change_pct": 0.669595498417852,
+          "return_5d": -10.725549906773868,
           "error": null
         }
       ],
-      "avg_us_change": -3.959622572120397,
+      "avg_us_change": -0.6597770569117867,
       "a_share_rows": [
         {
           "code": "600549",
           "name": "厦门钨业",
           "role": "钨/稀土核心",
-          "prev_close": 33.26,
-          "change_pct": 1.11
+          "prev_close": 33.63,
+          "change_pct": -0.36
         },
         {
           "code": "000657",
           "name": "中钨高新",
           "role": "钨验证",
-          "prev_close": 35.88,
-          "change_pct": 1.42
+          "prev_close": 36.39,
+          "change_pct": -0.41
         },
         {
           "code": "000960",
           "name": "锡业股份",
           "role": "锡验证",
-          "prev_close": 21.24,
-          "change_pct": 0.61
+          "prev_close": 21.37,
+          "change_pct": 0.8
         },
         {
           "code": "600301",
           "name": "华锡有色",
           "role": "锡/锑验证",
-          "prev_close": 45.39,
-          "change_pct": -0.35
+          "prev_close": 45.23,
+          "change_pct": -0.73
         },
         {
           "code": "600111",
           "name": "北方稀土",
           "role": "稀土温度计",
-          "prev_close": 33.77,
-          "change_pct": -1.18
+          "prev_close": 33.37,
+          "change_pct": -0.6
         }
       ]
     },
@@ -216,45 +216,45 @@
       "us_rows": [
         {
           "symbol": "MU",
-          "daily_change_pct": -2.2596598065328655,
-          "return_5d": 9.073619674972399,
+          "daily_change_pct": 7.874763540712393,
+          "return_5d": 8.484867603973779,
           "error": null
         },
         {
           "symbol": "TSM",
-          "daily_change_pct": -2.3476414735517204,
-          "return_5d": -5.164312270054783,
+          "daily_change_pct": 5.03764533250084,
+          "return_5d": -2.351872697640267,
           "error": null
         },
         {
           "symbol": "INTC",
-          "daily_change_pct": -5.105216537288049,
-          "return_5d": -6.793671496696896,
+          "daily_change_pct": 4.540143891095294,
+          "return_5d": -6.776712011961516,
           "error": null
         }
       ],
-      "avg_us_change": -3.237505939124212,
+      "avg_us_change": 5.8175175881028425,
       "a_share_rows": [
         {
           "code": "688981",
           "name": "中芯国际",
           "role": "晶圆代工核心",
-          "prev_close": 121.16,
-          "change_pct": -1.19
+          "prev_close": 119.72,
+          "change_pct": -0.06
         },
         {
           "code": "603986",
           "name": "兆易创新",
           "role": "存储芯片",
-          "prev_close": 221.32,
-          "change_pct": 0.75
+          "prev_close": 222.97,
+          "change_pct": 1.88
         },
         {
           "code": "688525",
           "name": "佰维存储",
           "role": "存储模组",
-          "prev_close": 143.19,
-          "change_pct": -0.13
+          "prev_close": 143.0,
+          "change_pct": 0.77
         }
       ]
     },
@@ -265,78 +265,78 @@
       "us_rows": [
         {
           "symbol": "ADM",
-          "daily_change_pct": -0.6304548752027905,
-          "return_5d": -5.0802977254485455,
+          "daily_change_pct": -0.3440351922066154,
+          "return_5d": -4.595352207669345,
           "error": null
         },
         {
           "symbol": "BG",
-          "daily_change_pct": -0.63737486308163,
-          "return_5d": -2.3271361217015674,
+          "daily_change_pct": 0.08113084818566207,
+          "return_5d": -2.0086293886657836,
           "error": null
         },
         {
           "symbol": "ZC=F",
-          "daily_change_pct": -1.0704225352112684,
-          "return_5d": -0.05691519635743214,
+          "daily_change_pct": 0.4568817818389581,
+          "return_5d": 1.852924145917778,
           "error": null
         },
         {
           "symbol": "ZS=F",
-          "daily_change_pct": 0.0,
-          "return_5d": -2.2843639228042556,
+          "daily_change_pct": -0.2616747181964585,
+          "return_5d": -2.61399371069182,
           "error": null
         },
         {
           "symbol": "ZW=F",
-          "daily_change_pct": -1.466015104398044,
-          "return_5d": 2.7803521779425466,
+          "daily_change_pct": 1.0068649885583536,
+          "return_5d": 1.9870609981515797,
           "error": null
         }
       ],
-      "avg_us_change": -0.7608534755787466,
+      "avg_us_change": 0.18783354163597998,
       "a_share_rows": [
         {
           "code": "000998",
           "name": "隆平高科",
           "role": "种业核心",
-          "prev_close": 7.99,
-          "change_pct": 0.25
+          "prev_close": 8.01,
+          "change_pct": -0.62
         },
         {
           "code": "002041",
           "name": "登海种业",
           "role": "玉米种业核心",
-          "prev_close": 8.78,
-          "change_pct": 0.34
+          "prev_close": 8.81,
+          "change_pct": 0.11
         },
         {
           "code": "002385",
           "name": "大北农",
           "role": "种业+饲料",
-          "prev_close": 2.93,
-          "change_pct": -1.02
+          "prev_close": 2.9,
+          "change_pct": 0.34
         },
         {
           "code": "600598",
           "name": "北大荒",
           "role": "粮食种植",
-          "prev_close": 13.57,
-          "change_pct": -1.4
+          "prev_close": 13.38,
+          "change_pct": -0.45
         },
         {
           "code": "601952",
           "name": "苏垦农发",
           "role": "粮食种植",
-          "prev_close": 8.17,
-          "change_pct": -0.86
+          "prev_close": 8.1,
+          "change_pct": -0.37
         },
         {
           "code": "600737",
           "name": "中粮糖业",
           "role": "中粮系",
-          "prev_close": 12.67,
-          "change_pct": -2.84
+          "prev_close": 12.31,
+          "change_pct": 0.97
         }
       ]
     },
@@ -347,33 +347,33 @@
       "us_rows": [
         {
           "symbol": "TSN",
-          "daily_change_pct": -0.20720603225590217,
-          "return_5d": -2.1718740463256836,
+          "daily_change_pct": -0.14190529878427283,
+          "return_5d": 1.1499779806487975,
           "error": null
         }
       ],
-      "avg_us_change": -0.20720603225590217,
+      "avg_us_change": -0.14190529878427283,
       "a_share_rows": [
         {
           "code": "002714",
           "name": "牧原股份",
           "role": "生猪龙头",
-          "prev_close": 43.9,
-          "change_pct": -1.3
+          "prev_close": 43.33,
+          "change_pct": -0.55
         },
         {
           "code": "300498",
           "name": "温氏股份",
           "role": "生猪+禽",
-          "prev_close": 17.31,
-          "change_pct": -1.73
+          "prev_close": 17.01,
+          "change_pct": -0.29
         },
         {
           "code": "002311",
           "name": "海大集团",
           "role": "饲料龙头",
-          "prev_close": 50.78,
-          "change_pct": -2.74
+          "prev_close": 49.39,
+          "change_pct": -1.66
         }
       ]
     }
@@ -384,49 +384,49 @@
         "code": "510300",
         "name": "沪深300ETF",
         "role": "",
-        "prev_close": 4.065,
-        "price": 4.071,
-        "change_pct": 0.15
+        "prev_close": 4.071,
+        "price": 4.066,
+        "change_pct": -0.12
       },
       {
         "code": "515220",
         "name": "煤炭ETF",
         "role": "",
-        "prev_close": 1.2,
-        "price": 1.224,
-        "change_pct": 2.0
+        "prev_close": 1.224,
+        "price": 1.215,
+        "change_pct": -0.74
       },
       {
         "code": "512100",
         "name": "中证1000ETF",
         "role": "",
-        "prev_close": 2.529,
-        "price": 2.528,
-        "change_pct": -0.04
+        "prev_close": 2.528,
+        "price": 2.538,
+        "change_pct": 0.4
       },
       {
         "code": "512800",
         "name": "银行ETF",
         "role": "",
         "prev_close": 0.892,
-        "price": 0.892,
-        "change_pct": 0.0
+        "price": 0.887,
+        "change_pct": -0.56
       },
       {
         "code": "513120",
         "name": "港股创新药ETF",
         "role": "",
-        "prev_close": 1.203,
-        "price": 1.219,
-        "change_pct": 1.33
+        "prev_close": 1.219,
+        "price": 1.231,
+        "change_pct": 0.98
       },
       {
         "code": "518880",
         "name": "黄金ETF",
         "role": "",
-        "prev_close": 7.563,
-        "price": 7.546,
-        "change_pct": -0.22
+        "prev_close": 7.546,
+        "price": 7.551,
+        "change_pct": 0.07
       }
     ],
     "农业种业主线": [
@@ -434,57 +434,57 @@
         "code": "000998",
         "name": "隆平高科",
         "role": "种业核心",
-        "prev_close": 7.99,
-        "price": 8.01,
-        "change_pct": 0.25
+        "prev_close": 8.01,
+        "price": 7.96,
+        "change_pct": -0.62
       },
       {
         "code": "002041",
         "name": "登海种业",
         "role": "玉米种业核心",
-        "prev_close": 8.78,
-        "price": 8.81,
-        "change_pct": 0.34
+        "prev_close": 8.81,
+        "price": 8.82,
+        "change_pct": 0.11
       },
       {
         "code": "002385",
         "name": "大北农",
         "role": "种业+饲料",
-        "prev_close": 2.93,
-        "price": 2.9,
-        "change_pct": -1.02
+        "prev_close": 2.9,
+        "price": 2.91,
+        "change_pct": 0.34
       },
       {
         "code": "600598",
         "name": "北大荒",
         "role": "粮食种植",
-        "prev_close": 13.57,
-        "price": 13.38,
-        "change_pct": -1.4
+        "prev_close": 13.38,
+        "price": 13.32,
+        "change_pct": -0.45
       },
       {
         "code": "601952",
         "name": "苏垦农发",
         "role": "粮食种植",
-        "prev_close": 8.17,
-        "price": 8.1,
-        "change_pct": -0.86
+        "prev_close": 8.1,
+        "price": 8.07,
+        "change_pct": -0.37
       },
       {
         "code": "600354",
         "name": "敦煌种业",
         "role": "玉米种业",
-        "prev_close": 7.16,
-        "price": 7.36,
-        "change_pct": 2.79
+        "prev_close": 7.36,
+        "price": 7.43,
+        "change_pct": 0.95
       },
       {
         "code": "600371",
         "name": "万向德农",
         "role": "玉米种业",
-        "prev_close": 11.76,
-        "price": 12.19,
-        "change_pct": 3.66
+        "prev_close": 12.19,
+        "price": 12.18,
+        "change_pct": -0.08
       }
     ],
     "小金属主线": [
@@ -492,41 +492,41 @@
         "code": "600549",
         "name": "厦门钨业",
         "role": "钨/稀土",
-        "prev_close": 33.26,
-        "price": 33.63,
-        "change_pct": 1.11
+        "prev_close": 33.63,
+        "price": 33.51,
+        "change_pct": -0.36
       },
       {
         "code": "000657",
         "name": "中钨高新",
         "role": "钨",
-        "prev_close": 35.88,
-        "price": 36.39,
-        "change_pct": 1.42
+        "prev_close": 36.39,
+        "price": 36.24,
+        "change_pct": -0.41
       },
       {
         "code": "000960",
         "name": "锡业股份",
         "role": "锡",
-        "prev_close": 21.24,
-        "price": 21.37,
-        "change_pct": 0.61
+        "prev_close": 21.37,
+        "price": 21.54,
+        "change_pct": 0.8
       },
       {
         "code": "600301",
         "name": "华锡有色",
         "role": "锡/锑",
-        "prev_close": 45.39,
-        "price": 45.23,
-        "change_pct": -0.35
+        "prev_close": 45.23,
+        "price": 44.9,
+        "change_pct": -0.73
       },
       {
         "code": "600111",
         "name": "北方稀土",
         "role": "稀土",
-        "prev_close": 33.77,
-        "price": 33.37,
-        "change_pct": -1.18
+        "prev_close": 33.37,
+        "price": 33.17,
+        "change_pct": -0.6
       }
     ],
     "AI算力主线": [
@@ -534,57 +534,57 @@
         "code": "300308",
         "name": "中际旭创",
         "role": "光模块",
-        "prev_close": 418.18,
-        "price": 445.0,
-        "change_pct": 6.41
+        "prev_close": 445.0,
+        "price": 454.84,
+        "change_pct": 2.21
       },
       {
         "code": "300502",
         "name": "新易盛",
         "role": "光模块",
-        "prev_close": 189.0,
-        "price": 199.15,
-        "change_pct": 5.37
+        "prev_close": 199.15,
+        "price": 202.02,
+        "change_pct": 1.44
       },
       {
         "code": "688008",
         "name": "澜起科技",
         "role": "服务器互连",
-        "prev_close": 140.3,
-        "price": 146.45,
-        "change_pct": 4.38
+        "prev_close": 146.45,
+        "price": 149.61,
+        "change_pct": 2.16
       },
       {
         "code": "002463",
         "name": "沪电股份",
         "role": "PCB",
-        "prev_close": 77.83,
-        "price": 79.53,
-        "change_pct": 2.18
+        "prev_close": 79.53,
+        "price": 82.5,
+        "change_pct": 3.73
       },
       {
         "code": "600183",
         "name": "生益科技",
         "role": "覆铜板",
-        "prev_close": 63.82,
-        "price": 64.58,
-        "change_pct": 1.19
+        "prev_close": 64.58,
+        "price": 66.7,
+        "change_pct": 3.28
       },
       {
         "code": "300476",
         "name": "胜宏科技",
         "role": "PCB",
-        "prev_close": 128.54,
-        "price": 129.33,
-        "change_pct": 0.61
+        "prev_close": 129.33,
+        "price": 131.35,
+        "change_pct": 1.56
       },
       {
         "code": "002916",
         "name": "深南电路",
         "role": "PCB",
-        "prev_close": 221.27,
-        "price": 214.28,
-        "change_pct": -3.16
+        "prev_close": 214.28,
+        "price": 218.63,
+        "change_pct": 2.03
       }
     ]
   },
