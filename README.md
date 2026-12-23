@@ -1,79 +1,83 @@
-# Niki Investment Decision Workbench
+# Niki 投资决策工作台
 
-本地优先的 A 股研究与投资决策纪律工作台。它把账户快照、持仓风险、市场环境和盘后研究组织成一个可复核的流程，不连接券商、不自动交易，也不承诺收益。
-
-[![A-share Market Watch](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions/workflows/monitor.yml/badge.svg)](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions/workflows/monitor.yml)
+[![CI](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions/workflows/ci.yml)
+[![A-share Market Watch](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions/workflows/monitor.yml/badge.svg?branch=main)](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions/workflows/monitor.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/)
-[![Human Review](https://img.shields.io/badge/execution-human%20review%20required-orange)](#安全边界)
 
-## 工作流
+面向 A 股与 ETF 的本地投资研究工作台。盘中用动作卡跟踪市场变化，在本地核对持仓和风险预算，收盘后用全市场日报更新观察池。
 
-1. 导入最新券商账户快照，确认总资产、可卖份额和持仓口径。
-2. 优先处理已有持仓的风险和利润，不为收益目标强行开仓。
-3. 使用市场快照判断环境强弱；候选标的只进入观察池。
-4. 收盘后再用公告、资金流、龙虎榜和新闻维护观察池与交易复盘。
+**规则引擎给出建议和依据，风控可以暂停新增风险，交易由你确认并执行。** 可选的 AI 解读使用公开市场汇总数据。工作台不连接券商，不自动下单。
 
-旧账户截图会被明确标记为“需人工确认”，不能被当作当前可交易仓位。
+[本地启动](#本地启动) · [五项决策检查](#五项决策检查) · [数据来源](#数据来源) · [盘中与盘后任务](#盘中与盘后任务) · [回测与文档](#回测与文档)
 
-## 数据路由
+![工作台展示规则建议、行情交叉核验、账户状态和五项决策检查](docs/images/dashboard.png)
 
-默认行情路径：腾讯实时行情 -> 通达信 `mootdx` 日线 -> 腾讯前复权 K 线 -> AKShare。
-
-星耀是本地可选研究增强，iFind 默认关闭，期权只用于研究/仿真。它们都不在默认刷新链或 GitHub Actions 中，避免不稳定连接和高噪声数据干扰持仓复核。
+*首次启动示例。账户快照和行情待核对时，首页会列出暂停新增风险的原因和下一步操作。*
 
 ## 本地启动
 
+在 Windows PowerShell 中使用 Python 3.11 或更高版本运行以下命令。
+
 ```powershell
 git clone https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench.git
-cd Niki-Investment-Decision-Workbench
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt -r requirements-a-stock.txt
-./run_investment_workbench.ps1
+Set-Location Niki-Investment-Decision-Workbench
+python -m venv .venv-a-stock
+.\.venv-a-stock\Scripts\python.exe -m pip install -r requirements.txt -r requirements-a-stock.txt
+.\run_investment_workbench.ps1
 ```
 
-打开 `http://127.0.0.1:8501/`。
+打开 [本地工作台](http://127.0.0.1:8501/)。已有行情环境时，可将 `A_STOCK_PYTHON` 设为对应的 Python 解释器路径，再运行启动脚本。
 
-如果已有包含行情依赖的隔离环境，可以指定它：
+1. 参照[账户快照示例](data/broker_account_snapshots.example.json)在本地创建 `data/broker_account_snapshots.local.json`，填入同一时点的现金、市值、持仓和可卖份额。核对成交与余额后再将 `fills_verified` 设为 `true`。
+2. 先复核已有持仓的风险。可用 `data/trade_journal.local.csv` 记录本人确认的成交，并与账户快照核对剩余份额。
+3. 参照[候选证据卡示例](examples/research_evidence.example.json)填写研究依据、反证、触发条件和失效条件。收盘后结合日报更新观察池，记录[成交归因](docs/evidence_and_attribution_workflow.md)。
 
-```powershell
-$env:A_STOCK_PYTHON = 'C:\path\to\python.exe'
-./run_investment_workbench.ps1
-```
+**账户隐私**　账户快照、成交台账和 `portfolio.local.json` 保留在本地。GitHub Actions 处理公开市场数据。请将个人文件与公开示例分开保存，参见[本地数据说明](data/README.md)。
 
-## GitHub Actions
+## 五项决策检查
 
-`A-share Market Watch` 只生成公共市场快照工件。它不读取券商账户、私有配置、星耀凭据或期权数据。
+盘中动作卡负责市场初筛。本地工作台再按[决策规则](tools/decision_state.py)逐项检查，全部通过后，候选标的进入人工复核。任一项待核验时，工作台暂停新增风险，已有持仓仍可复核。
 
-本地工作台可选地读取 `data/trade_journal.local.csv`。它只记录你手动确认的成交，并与最新券商快照对照剩余份额；该文件被 Git 忽略，不会发送到 GitHub 或任何云端邮件。
+| 检查项 | 核对内容 |
+| --- | --- |
+| 行情数据 | 本地快照与所需报价均在 5 分钟内，价格有效，覆盖持仓和请求的标的。 |
+| 市场许可 | 市场报告在 90 分钟内，允许新增风险，行情源之间没有方向冲突。 |
+| 候选条件 | 至少一张候选证据卡通过数据和逻辑检查。 |
+| 账户许可 | 账户快照在 30 分钟内，成交已核实，现金与市值合计符合总资产，可卖份额有效。 |
+| 风险预算 | 可用试错资金与允许亏损额度均大于零，日内风控和停手检查通过。 |
 
-`Whole Market Watch Daily` 是主日报：工作日A股收盘后先扫描全市场行业广度、成交和涨跌，再把结果压缩为“重点研究 / 可继续观察 / 价格强、证据待补 / 等待”的漏斗；只有三条可替换深研模块继续核对产业、财报、供需和美股验证。它发送独立的全市场QQ邮件，公开快照不含账户或仓位信息。
+例如，盘中动作卡出现候选标的，但账户快照已超过 30 分钟，首页会提示先核对账户。更新快照后，再逐只核对候选标的的触发条件与风险预算。
 
-`Theme Watch Daily` 现在保留为手动触发的主题研究模块，`email-preview.yml` 也只保留手动预览。这样可以避免同一套观察池一天里发出多封重复邮件，把注意力集中在收盘后的人工复核。
+## 数据来源
 
-`tools/portfolio_sleeve_backtest.py` 提供分层埋伏组合研究：深埋伏、中段波段、浅埋伏和市场闸门场景，并按逐日收益组合成防守+激进、三方案等权、四方案等权、风险优先等混合组合，输出上半年、年至今、近三年和近五年的收益与回撤。它只用于历史验证，不把回测结果当作明日预测或交易指令。
+| 用途 | 数据源与处理方式 |
+| --- | --- |
+| 个股与 ETF 行情 | 腾讯提供实时报价。日线依次尝试通达信 `mootdx`、腾讯前复权 K 线、AKShare。 |
+| 全市场扫描 | 默认先用东方财富，覆盖不足时再用新浪补充，按股票代码去重后统计涨跌家数和行业表现。 |
+| 同花顺交叉核验（可选） | 对同一组股票分别判断上涨家数是否多于下跌家数。判断冲突时暂停新增风险。核验中断时保留原扫描结果并显示状态。 |
+| 同花顺盘后研究（可选） | 补充板块相对强度、涨停与开板统计、龙虎榜机构数据和主题代表股年报归母净利润。 |
 
-`Portfolio Sleeve Backtest Weekly` 每周五北京时间17:45更新公开回测快照，不发送交易指令。
+启用[同花顺 Financial-API](connectors/hithink.py) 时，在本地设置环境变量 `HITHINK_FINANCE_API_KEY`。云端运行时，在仓库 **Settings → Secrets and variables → Actions** 中添加同名 Secret，供盘中动作卡、手动邮件和全市场日报使用。密钥请保存在环境变量或 Secrets 中。
 
-`tools/fair_universe_backtest.py` 提供固定股票池公平审计：把主题、控制样本和失败/退市样本放在同一个可审计池中，对比510300，并做滚动样本外与账户/主题/单股回撤约束。它不等同于完整点时全市场数据库。
+星耀用于可选的本地研究，iFind 默认关闭，期权用于研究与仿真。这三项均独立于默认行情刷新和云端任务。
 
-## 安全边界
+## 盘中与盘后任务
 
-- 不连接券商，不自动下单。
-- 行情源可能延迟、限流或失效；任何来源失败都会降级，而非伪造实时数据。
-- 真实交易由用户独立确认和执行。
-- `portfolio.local.json`、账户快照和运行数据必须保留在本地，不应提交到 GitHub。
+以下是 GitHub Actions 的北京时间计划。定时任务可能延迟，实际执行情况见[运行记录](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions)。
 
-## 文档
+| 任务 | 时间 | 用途 |
+| --- | --- | --- |
+| [盘前简报](.github/workflows/premarket-brief.yml) | 工作日 08:30 | 汇总开盘前的观察重点。 |
+| [行情快照](.github/workflows/monitor.yml) | 工作日 09:10、15:35 | 保存公开行情快照，供后续核对。 |
+| [盘中动作卡](.github/workflows/action-audit.yml) | 09:30 至 14:55 共 10 个检查点 | 核验当日行情，跟踪市场条件和候选变化，按规则发送提醒。 |
+| [全市场日报](.github/workflows/whole-market-watch-daily.yml) | 工作日 15:40，15:50 和 16:00 补跑 | 从市场涨跌、行业强弱和成交情况筛出重点研究方向，生成[公开快照](reports/whole_market_watch_latest.json)。 |
+| [主题日报](.github/workflows/theme-watch-daily.yml) | 工作日 16:00，也支持手动运行 | 跟踪[自定义主题](watchlists/theme_watchlist.json)，非交易日跳过发送。 |
+| [手动邮件](.github/workflows/email-preview.yml) | 手动触发 | 选择盘中或盘后模式，向已配置的收件人发送邮件。 |
 
-- [2026-09-18工作台优化、验证与运行说明](docs/workbench_optimization_2026-09-18.md)
-- [GitHub开源更新核查与学习取舍](docs/github_learning_2026-09-18.md)
-- 本地一键检查：`./check_workbench_local.ps1`；只生成健康报告和页面，不发送邮件或发布。
-- [投资决策工作台说明](docs/investment_workbench.md)
-- [候选证据与成交归因闭环](docs/evidence_and_attribution_workflow.md)
-- [可替换主题观察模块与QQ日报](docs/theme_watch_modules.md)
-- [全市场漏斗观察与QQ日报](docs/whole_market_watch.md)
-- [回测与分层埋伏组合](backtests/README.md)
-- [组合方法论与论文/论坛阅读清单](docs/portfolio_methodology_and_reading.md)
-- [项目记忆与运行约定](CODEX_PROJECT_MEMORY.md)
-- [A 股数据依赖](requirements-a-stock.txt)
+## 回测与文档
+
+- [分层组合回测](tools/portfolio_sleeve_backtest.py)按逐日收益组合不同持有周期的策略，比较收益和回撤。[每周五 17:45](.github/workflows/portfolio-sleeve-backtest-weekly.yml)计划刷新[公开结果](reports/portfolio_sleeve_backtest_latest.json)。
+- [固定股票池回测](tools/fair_universe_backtest.py)将主题股、控制样本和失败或退市样本与 510300 对照，报告[滚动样本外结果](reports/fair_universe_backtest_latest.json)。结论限于该固定样本，供历史研究使用。
+- **使用指南**　[工作台说明](docs/investment_workbench.md) · [全市场日报](docs/whole_market_watch.md) · [主题观察](docs/theme_watch_modules.md) · [回测说明](backtests/README.md) · [组合研究方法](docs/portfolio_methodology_and_reading.md)
+- **本地维护**　[运行约定](CODEX_PROJECT_MEMORY.md) · [行情依赖](requirements-a-stock.txt) · [工作台优化记录](docs/workbench_optimization_2026-09-18.md) · [开源项目调研](docs/github_learning_2026-09-18.md)
+- **离线检查**　在 PowerShell 中运行 [`.\check_workbench_local.ps1`](check_workbench_local.ps1)，执行测试并生成本地健康报告和页面预览。
