@@ -2,10 +2,12 @@ import copy
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+from tools.a_stock_market_data import akshare_history
 from tools.decision_state import BEIJING, account_check, local_decision_state, public_market_gate, route_check
 from tools.signal_diagnostics import signal_backtest
 from tools.notification_state import notification_decision
@@ -35,12 +37,33 @@ class DecisionChecks(unittest.TestCase):
                      "positions_visible": [{"code": "510300", "shares": 1000, "available": 1000}]}
         self.route = {"generated_at": NOW.isoformat(), "requested_codes": ["510300"],
                       "quotes": {"510300": {"price": 4, "quote_time": NOW.strftime("%Y%m%d%H%M%S")}}}
-        self.report = {"generated_at": NOW.isoformat(), "action_stack": {"new_entry_gate": {"blocked": False}}}
+        self.report = {"generated_at": NOW.isoformat(), "action_stack": {
+            "new_entry_gate": {"blocked": False},
+            "risk_gate": {"blocked": False}, "stop_new_entries_gate": {"blocked": False},
+            "risk_budget": {"status": "TRIAL_ALLOWED", "today_trial_capital": 100, "today_allowed_loss": 10}}}
 
     def test_complete_is_review_only(self):
         state = local_decision_state(self.report, self.snap, self.route, 1, NOW)
         self.assertTrue(state["review_allowed"])
         self.assertTrue(state["holdings_review_allowed"])
+
+    def test_budget_and_stop_veto_even_complete_candidate(self):
+        stack = self.report["action_stack"]
+        for key, value in (("risk_budget", {}), ("risk_budget", {"status": "DAILY_STOP"}),
+                           ("risk_budget", {"status": "TRIAL_ALLOWED", "today_trial_capital": 0, "today_allowed_loss": 1}),
+                           ("risk_gate", {}), ("risk_gate", {"blocked": True}), ("stop_new_entries_gate", {"blocked": True})):
+            with self.subTest(key=key, value=value), patch.dict(stack, {key: value}):
+                state = local_decision_state(self.report, self.snap, self.route, 1, NOW)
+                self.assertFalse(state["review_allowed"])
+                self.assertTrue(state["holdings_review_allowed"])
+                self.assertIn("暂停新增风险", state["advice"]["action"])
+
+    def test_stale_report_explains_block_despite_old_pass(self):
+        self.report["generated_at"] = (NOW - timedelta(hours=2)).isoformat()
+        self.report["action_stack"]["new_entry_gate"]["reason"] = "old approval"
+        advice = local_decision_state(self.report, self.snap, self.route, 1, NOW)["advice"]
+        self.assertIn("90分钟", advice["reason"])
+        self.assertEqual(advice["final_decision"], "本人确认")
 
     def test_missing_gate_is_not_permission(self):
         self.assertFalse(local_decision_state({}, self.snap, self.route, 1, NOW)["review_allowed"])
@@ -157,6 +180,32 @@ class NotificationChecks(unittest.TestCase):
 
 
 class IntegrationChecks(unittest.TestCase):
+    def test_akshare_daily_endpoints(self):
+        for code, endpoint in (("300308", "stock_zh_a_hist_em"), ("300308", "stock_zh_a_hist"),
+                               ("510300", "fund_etf_hist_em")):
+            with self.subTest(endpoint=endpoint):
+                fetch = Mock(return_value=None)
+                ak = SimpleNamespace(**{endpoint: fetch})
+                with patch.dict("sys.modules", akshare=ak):
+                    with self.assertRaisesRegex(RuntimeError, "no daily bars"):
+                        akshare_history(code, 20)
+                fetch.assert_called_once()
+                self.assertEqual(fetch.call_args.kwargs["symbol"], code)
+                self.assertEqual(fetch.call_args.kwargs["period"], "daily")
+
+    def test_akshare_snapshot_json(self):
+        try:
+            import pandas as pd
+        except ImportError:
+            self.skipTest("Optional A-share dependencies are absent")
+        frame = pd.DataFrame({"日期": [NOW.date(), (NOW + timedelta(days=1)).date()],
+                              "收盘": [10.0, 11.0], "换手率": [1.0, float("nan")]})
+        ak = SimpleNamespace(__version__="1.20.88", stock_zh_a_hist_em=Mock(return_value=frame))
+        with patch.dict("sys.modules", akshare=ak):
+            result = akshare_history("300308", 1)
+        saved = json.loads(json.dumps(result, allow_nan=False))
+        self.assertEqual(saved["bars"], [{"日期": "2026-09-19", "收盘": 11.0, "换手率": None}])
+
     def test_sync_blocks_missing_dependency_not_unrelated_scratch(self):
         from tools.check_tracked_imports import missing_tracked_dependencies
         with tempfile.TemporaryDirectory() as folder:
@@ -201,7 +250,8 @@ class IntegrationChecks(unittest.TestCase):
         source = bars(1)[0]
         self.assertEqual(clean_bars({"history": {"x": {"bars": [source]}}}, "x")[0]["open"], source["open"])
 
-    def test_postclose_passes_gate_into_modules(self):
+    @patch("tools.whole_market_watch_report.postclose_research", return_value=[])
+    def test_postclose_passes_gate_into_modules(self, research):
         from tools import whole_market_watch_report as module
         seen = []
         def metrics(config, payload, *args):
@@ -213,7 +263,8 @@ class IntegrationChecks(unittest.TestCase):
         self.assertEqual(seen, [True])
         self.assertEqual(len(result["final_candidates"]), 1)
 
-    def test_partial_postclose_does_not_release_candidates(self):
+    @patch("tools.whole_market_watch_report.postclose_research", return_value=[])
+    def test_partial_postclose_does_not_release_candidates(self, research):
         from tools import whole_market_watch_report as module
         with patch.object(module, "run_broad_market_scan", return_value=scan(4700)), patch.object(module, "load_digital_infra_watchlist", return_value={}), patch.object(module, "snapshot", return_value={}), patch.object(module, "benchmark_state", return_value={"above_ma20": True}), patch.object(module, "trading_day", return_value=True):
             result = module.build_report({})

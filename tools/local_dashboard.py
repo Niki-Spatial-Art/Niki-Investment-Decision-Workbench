@@ -1217,7 +1217,7 @@ def build_risk_budget(report: dict, broker: dict, route: dict) -> str:
         elif not route_available:
             reason = "本地行情快照未生成或不完整。"
     if not executable:
-        reason = "；".join(reason for key in ("data", "market", "setup", "account") for reason in state[key]["reasons"]) or reason
+        reason = "；".join(reason for key in ("data", "market", "setup", "account", "risk") for reason in state[key]["reasons"]) or reason
     label = str(budget.get("label") or "-") if executable else "额度归零，等待复核"
     tone = "ok" if executable else ("danger" if status == "DAILY_STOP" else "warn")
     today_allowed_loss = budget.get("today_allowed_loss") if executable else 0
@@ -1906,7 +1906,7 @@ def build_decision_checks(report: dict, broker: dict, route: dict) -> str:
     state = decision_checks(report, broker, route)
     cards = [card(label, "通过" if state[key]["ok"] else "待核验",
                   "；".join(state[key]["reasons"]) or "仅代表此项条件满足", "ok" if state[key]["ok"] else "warn")
-             for key, label in (("data", "行情数据"), ("market", "市场许可"), ("setup", "候选条件"), ("account", "账户许可"))]
+             for key, label in (("data", "行情数据"), ("market", "市场许可"), ("setup", "候选条件"), ("account", "账户许可"), ("risk", "风险预算"))]
     return section("决策条件", f"规则 {state['rule_version']} · {state['account']['capital_basis']} · 持仓风险复核持续可用",
                    metric_grid(cards), "decision-checks")
 
@@ -1927,9 +1927,10 @@ def build_decision_home(report: dict, broker: dict, route: dict) -> str:
     """The primary screen: account safety and existing positions before research."""
     snap = latest_snapshot(broker)
     assets = as_float(snap.get("total_assets") or snap.get("broker_total_capital"))
-    cash = as_float(snap.get("available_cash") or snap.get("cash"))
+    cash = as_float(snap.get("available_cash"))
     market_value = as_float(snap.get("securities_market_value"))
-    cash_ratio = cash / assets if assets else 0.0
+    balances = assets > 0 and all(snap.get(k) is not None for k in ("available_cash", "securities_market_value"))
+    cash_ratio = cash / assets if balances else 0.0
     freshness, freshness_tone = snapshot_age_label(snap)
     route_status = route.get("status") or {}
     route_available = bool(route.get("available")) or as_float(route_status.get("valid_quote_count")) > 0
@@ -1938,40 +1939,40 @@ def build_decision_home(report: dict, broker: dict, route: dict) -> str:
         f"日线 {route_status.get('valid_history_count', 0)}/{len(route.get('requested_codes') or [])}。"
         if route_available else "本地行情快照尚未生成；不新增风险。"
     )
-    gate = ((report.get("action_stack") or {}).get("new_entry_gate") or {})
     state = decision_checks(report, broker, route)
     gate_closed = not state["review_allowed"]
     route_available = state["data"]["ok"]
-    action = "持仓优先，不新增风险" if gate_closed else "仅人工复核后观察"
-    if freshness != "新鲜":
-        discipline_reason = f"券商快照为{freshness}；更新账户总览和可卖份额前，新开仓额度为 0。"
-    elif not route_available:
-        discipline_reason = "本地行情快照未生成或不完整；新开仓额度为 0。"
-    elif is_stale(report):
-        discipline_reason = "市场报告已过期；刷新后才可重新评估候选。"
-    else:
-        discipline_reason = str(gate.get("reason") or "账户、持仓、行情三者一致后再做决定。")
-    pending = [label for key, label in (("data", "行情"), ("market", "市场"), ("setup", "候选"), ("account", "账户")) if not state[key]["ok"]]
-    discipline_reason = "、".join(pending) + "待核验，具体原因见下方决策条件。" if pending else "全部条件满足后仍需人工确认。"
+    advice = state["advice"]
+    action = advice["action"]
+    discipline_reason = f"{advice['reason']}。下一步请{advice['next']}。"
+    verification = (report.get("broad_market_scan") or {}).get("verification") or {}
     cards = [
         card("账户快照", fmt_money(snap.get("total_assets"), 2) if snap.get("total_assets") is not None else "待核对", f"{freshness}；{snap.get('snapshot_time') or '-'}。", freshness_tone),
-        card("现金 / 权益", f"{pct_from_ratio(cash_ratio)} / {pct_from_ratio(1 - cash_ratio)}" if assets else "待核对", f"现金 {fmt_money(cash, 0)}；市值 {fmt_money(market_value, 0)}。", "ok"),
-        card("持仓参考盈亏（非累计收益）", fmt_money(snap.get("reference_profit"), 2), f"快照当日 {fmt_money(snap.get('daily_profit'), 2)}。", "ok" if as_float(snap.get("reference_profit")) >= 0 else "warn"),
-        card("今日纪律", action, discipline_reason, "danger" if gate_closed else "warn"),
+        card("现金 / 权益", f"{pct_from_ratio(cash_ratio)} / {pct_from_ratio(market_value / assets)}" if balances else "待核对",
+             f"现金 {fmt_money(cash, 0)}，市值 {fmt_money(market_value, 0)}。" if balances else "请补齐现金和证券市值。",
+             "ok" if state["account"]["ok"] else "warn"),
+        card("持仓参考盈亏", fmt_money(snap["reference_profit"], 2) if snap.get("reference_profit") is not None else "待核对",
+             f"当日 {fmt_money(snap['daily_profit'], 2)}。" if snap.get("daily_profit") is not None else "当日盈亏待更新。",
+             "ok" if snap.get("reference_profit") is not None and as_float(snap["reference_profit"]) >= 0 else "warn"),
         card("行情快照", "可复核" if route_available else "待刷新", route_note, "ok" if route_available else "warn"),
     ]
     return f"""
     <section class="hero">
       <div>
         <h1>Niki 投资决策工作台</h1>
-        <p>先管理真实账户，再看市场；观察不是买入指令，消息面只进入盘后复盘。</p>
+        <p>规则引擎提出建议，风控可暂停新增风险。AI 辅助解释，由你最终决定。</p>
       </div>
       <div class="hero-actions">
         <button id="refresh-data" type="button">刷新行情快照</button>
         <a href="/api/status" target="_blank">状态 JSON</a>
       </div>
     </section>
+    <div class="advice-banner">
+      {card("规则引擎建议", action, discipline_reason, "danger" if gate_closed else "warn")}
+      {card("行情交叉核验", {"matched": "方向一致", "conflict": "判断分歧", "unavailable": "数据暂缺", "off": "待配置"}.get(verification.get("status"), "待扫描"), verification.get("note") or "等待下一次全市场扫描。", "ok" if verification.get("status") == "matched" else "warn")}
+    </div>
     {metric_grid(cards, "top-grid")}
+    <p id="sync-note" aria-live="polite"></p>
     {latest_execution_note(broker)}
     <div class="decision-note"><strong>当前工作顺序：</strong>1. 核对券商快照和可卖份额；2. 只处理已有持仓的风险或利润；3. 收盘后再用消息、公告、龙虎榜和资金流更新观察池。月度收益目标不能反过来制造交易。</div>
     """
@@ -2033,11 +2034,8 @@ def build_market_observation(report: dict, route: dict) -> str:
 def build_evidence_cards(report: dict, broker: dict, route: dict) -> str:
     """Render the research gate between market observation and any action card."""
     cards = read_evidence_cards()
-    gate = ((report.get("action_stack") or {}).get("new_entry_gate") or {})
-    freshness, _ = snapshot_age_label(latest_snapshot(broker))
-    route_status = route.get("status") or {}
-    route_available = bool(route.get("available")) or as_float(route_status.get("valid_quote_count")) > 0
-    market_open = decision_checks(report, broker, route)["review_allowed"]
+    state = decision_checks(report, broker, route)
+    market_open = state["review_allowed"]
     assessed = [(item, evidence_assessment(item)) for item in cards]
     complete = sum(1 for _, assessment in assessed if assessment["ready"])
     data_passed = sum(1 for _, assessment in assessed if assessment["data_passed"])
@@ -2050,7 +2048,7 @@ def build_evidence_cards(report: dict, broker: dict, route: dict) -> str:
         card(
             "可人工复核",
             str(actionable),
-            str(gate.get("reason") or "市场闸门仍需通过。") if market_open else f"账户快照 {freshness} 或行情快照未满足新开仓条件。",
+            state["advice"]["reason"],
             "ok" if actionable else "warn",
         ),
     ]
@@ -2252,6 +2250,8 @@ def styles() -> str:
     .panel-header span { color: var(--muted); font-size: 13px; font-weight: 700; }
     .metric-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
     .top-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .advice-banner { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; margin-top: 12px; }
+    @media (max-width: 760px) { .advice-banner { grid-template-columns: 1fr; } }
     .execution-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .metric, .source-card { border: 1px solid var(--line); border-radius: 8px; background: white; padding: 12px; min-width: 0; }
     .metric span, .source-meta { display: block; color: var(--muted); font-size: 12px; font-weight: 800; }
@@ -2308,6 +2308,7 @@ def script() -> str:
     const button = document.getElementById("refresh-data");
     const note = document.getElementById("sync-note");
     async function pollStatus() {
+      if (!note || location.protocol === "file:") return;
       try {
         const res = await fetch("/api/status", {cache: "no-store"});
         const data = await res.json();
@@ -2329,8 +2330,12 @@ def script() -> str:
         }, 5000);
       }
     });
-    pollStatus();
-    setInterval(pollStatus, 30000);
+    if (location.protocol === "file:") {
+      document.querySelector(".hero-actions")?.remove();
+    } else {
+      pollStatus();
+      setInterval(pollStatus, 30000);
+    }
     """
 
 

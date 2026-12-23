@@ -2,6 +2,7 @@ requests==2.31.0
 beautifulsoup4==4.12.2
 lxml==4.9.3
 pytz==2024.1
+tzdata>=2024.1; sys_platform == 'win32'
 
 # 星耀 AmazingData SDK (本地安装，非 PyPI)
 # 需要手动安装 tgw-1.0.8.7-py3-none-any.whl 和 AmazingData-1.1.6-cp3xx-none-any.whl

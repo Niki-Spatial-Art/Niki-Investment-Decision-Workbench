@@ -149,13 +149,17 @@ def akshare_history(code: str, count: int) -> dict[str, Any]:
     if is_etf:
         frame = ak.fund_etf_hist_em(symbol=code, period="daily", start_date=start, end_date=end, adjust="")
     else:
-        frame = ak.stock_zh_a_hist(symbol=code, period="daily", start_date=start, end_date=end, adjust="")
+        # AKShare 1.20.46 renamed the stock endpoint. Older local environments still use the original name.
+        stock_history = getattr(ak, "stock_zh_a_hist_em", None) or ak.stock_zh_a_hist
+        frame = stock_history(symbol=code, period="daily", start_date=start, end_date=end, adjust="")
     if frame is None or frame.empty:
         raise RuntimeError("AKShare returned no daily bars")
-    return {
-        "source": f"AKShare {ak.__version__}",
-        "bars": frame.tail(count).where(frame.notna(), None).to_dict(orient="records"),
-    }
+    recent = frame.tail(count).astype(object)
+    bars = recent.where(recent.notna(), None).to_dict(orient="records")
+    for bar in bars:
+        if bar.get("日期") is not None:
+            bar["日期"] = str(bar["日期"])
+    return {"source": f"AKShare {ak.__version__}", "bars": bars}
 
 
 def history(code: str, count: int) -> dict[str, Any]:

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from connectors.hithink import postclose_research
 from tools.signal_diagnostics import signal_backtest
 from tools.decision_state import public_market_gate
 from emailer import EmailNotifier
@@ -273,7 +274,8 @@ def build_report(config: dict[str, Any]) -> dict[str, Any]:
         modules.append(item)
     components = [github_component(str(item["repo"]), str(item.get("purpose") or "")) for item in config.get("github_components") or []]
     final_candidates = []
-    if gate.startswith("观察："):
+    research_enabled = is_trading and not decision["verification"].get("stop_requests")
+    if decision["open"]:
         for module in modules:
             final_candidates.extend(module.get("backtest_candidates") or [])
     return {
@@ -281,6 +283,7 @@ def build_report(config: dict[str, Any]) -> dict[str, Any]:
         "skip_reason": "A股非交易日或行情时间未更新，跳过邮件发送。" if config.get("skip_if_not_a_share_trading_day") and not is_trading else "",
         "market_gate": {"decision": decision, "status": gate, "benchmark": benchmark_info, "breadth": breadth, "breadth_ok": breadth_ok},
         "sector_funnel": sector_groups,
+        "hithink_research": postclose_research(config, now_beijing()) if research_enabled else [],
         "market_scan": {key: market_scan.get(key) for key in ("scanned_count", "min_rows_target", "missing_estimate", "sources", "source_counts", "failures", "candidate_count")},
         "candidates": market_scan.get("results") or [], "final_candidates": final_candidates, "modules": modules, "secondary_themes": config.get("secondary_themes") or [], "github_components": components,
         "disclaimer": "全市场行业初筛与公开行情研究，不连接券商、不自动下单、不提供目标价、固定仓位、买入金额或收益承诺；覆盖不足时只作观察，相关性不等于因果。",
@@ -315,7 +318,17 @@ def render_html(report: dict[str, Any]) -> str:
         bt_summary += "。样本内诊断不是下一笔胜率；新方法按信号次日开盘、各期限不重叠模拟，仍待样本外验证。"
         module_sections.append(f"<section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>{str(module.get('name'))}</h2><p><strong>{html.escape(str(module.get('status')))}</strong> | {html.escape(str(module.get('thesis')))}</p><p>模块广度：{module.get('breadth', {}).get('above_ma20', 0)}/{module.get('breadth', {}).get('eligible', 0)} 站上MA20；20日相对沪深300为正 {module.get('breadth', {}).get('relative_20d_positive', 0)}/{module.get('breadth', {}).get('eligible', 0)}。</p><p><strong>1/3/5日样本内诊断：</strong>{html.escape(bt_summary or '暂无')}</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>标的</th><th>5日</th><th>20日</th><th>20日相对300</th><th>趋势</th><th>5/20量比</th><th>梅森观察标签</th></tr>{rows}</table><p><strong>美股验证：</strong>{html.escape(us or '-')}</p><p><strong>待核验产业/财务证据：</strong>{html.escape(evidence)}</p><p><strong>反证条件：</strong>{html.escape(invalidation)}</p></section>")
     component_rows = "".join("<tr>" + "".join(cell(value) for value in [item.get("repo"), item.get("latest_tag") or "无Release", item.get("release_at") or "-", item.get("pushed_at") or "-", item.get("release_error") or item.get("repo_error") or "-"]) + "</tr>" for item in report.get("github_components") or [])
-    return f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'></head><body style='margin:0;background:#f4f6f8;color:#172033;font:14px Arial,'Microsoft YaHei',sans-serif;line-height:1.55'><main style='max-width:980px;margin:0 auto;padding:20px'><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:20px'><h1>全市场观察日报</h1><p>{html.escape(report.get('generated_at') or '-')} | A股交易日：{'是' if report.get('a_share_trading_day') else '否'}</p><p style='background:#eef5ff;padding:10px;border-radius:6px'><strong>市场总闸门：{html.escape(str(gate.get('status') or '-'))}</strong><br>基准 {html.escape(str(benchmark.get('name') or benchmark.get('code') or '-'))}：20日 {html.escape(pct(benchmark.get('return_20d')))}，{'MA20上方' if benchmark.get('above_ma20') else 'MA20下方' if benchmark.get('ma20') else '数据不足'}；上涨 {breadth.get('advancers', 0)}、下跌 {breadth.get('decliners', 0)}、平盘 {breadth.get('flat', 0)}。</p></section><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>全市场行业漏斗</h2><p>读取 {report.get('market_scan', {}).get('scanned_count', 0)} 行，目标 {report.get('market_scan', {}).get('min_rows_target', 0)} 行；缺口估算 {report.get('market_scan', {}).get('missing_estimate', 0)}。重点研究只保留前5个行业，其他行业只进入观察或等待。</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>行业</th><th>分类</th><th>平均涨跌</th><th>上涨/样本</th><th>上涨比例</th><th>成交额</th></tr>{sector_rows or '<tr><td colspan=6>行业广度不可用</td></tr>'}</table></section><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>最终通过筛选</h2><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>代码</th><th>名称</th><th>结果</th><th>样本数</th><th>5日平均净收益（小数）</th></tr>{final_rows}</table><h2>初筛观察池</h2><p>以下仅为行情初筛，不代表通过市场闸门或回测。</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>代码</th><th>名称</th><th>行业</th><th>当日</th><th>成交额</th><th>状态</th></tr>{candidate_rows}</table></section>{''.join(module_sections)}<section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>GitHub组件更新</h2><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>仓库</th><th>最新Release</th><th>发布日期</th><th>最近推送</th><th>错误/备注</th></tr>{component_rows}</table></section><p style='color:#5d6b82;font-size:12px'>{html.escape(str(report.get('disclaimer') or ''))}</p></main></body></html>"""
+    decision = gate.get("decision") or {}
+    advice = decision.get("advice") or {}
+    verification = decision.get("verification") or {}
+    brief = ""
+    if advice:
+        brief = (f"<p><strong>{html.escape(advice['owner'])}建议 · {html.escape(advice['action'])}</strong>"
+                 f"<br>{html.escape(advice['next'])}。最终由你决定。<br>{html.escape(verification.get('note', ''))}</p>")
+    research = report.get("hithink_research") or []
+    if research:
+        brief += "<h3>同花顺盘后研究</h3><ul>" + "".join(f"<li>{html.escape(line)}</li>" for line in research) + "</ul>"
+    return f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'></head><body style='margin:0;background:#f4f6f8;color:#172033;font:14px Arial,'Microsoft YaHei',sans-serif;line-height:1.55'><main style='max-width:980px;margin:0 auto;padding:20px'><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:20px'><h1>全市场观察日报</h1>{brief}<p>{html.escape(report.get('generated_at') or '-')} | A股交易日：{'是' if report.get('a_share_trading_day') else '否'}</p><p style='background:#eef5ff;padding:10px;border-radius:6px'><strong>市场总闸门：{html.escape(str(gate.get('status') or '-'))}</strong><br>基准 {html.escape(str(benchmark.get('name') or benchmark.get('code') or '-'))}：20日 {html.escape(pct(benchmark.get('return_20d')))}，{'MA20上方' if benchmark.get('above_ma20') else 'MA20下方' if benchmark.get('ma20') else '数据不足'}；上涨 {breadth.get('advancers', 0)}、下跌 {breadth.get('decliners', 0)}、平盘 {breadth.get('flat', 0)}。</p></section><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>全市场行业漏斗</h2><p>读取 {report.get('market_scan', {}).get('scanned_count', 0)} 行，目标 {report.get('market_scan', {}).get('min_rows_target', 0)} 行；缺口估算 {report.get('market_scan', {}).get('missing_estimate', 0)}。重点研究只保留前5个行业，其他行业只进入观察或等待。</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>行业</th><th>分类</th><th>平均涨跌</th><th>上涨/样本</th><th>上涨比例</th><th>成交额</th></tr>{sector_rows or '<tr><td colspan=6>行业广度不可用</td></tr>'}</table></section><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>最终通过筛选</h2><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>代码</th><th>名称</th><th>结果</th><th>样本数</th><th>5日平均净收益（小数）</th></tr>{final_rows}</table><h2>初筛观察池</h2><p>以下仅为行情初筛，不代表通过市场闸门或回测。</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>代码</th><th>名称</th><th>行业</th><th>当日</th><th>成交额</th><th>状态</th></tr>{candidate_rows}</table></section>{''.join(module_sections)}<section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>GitHub组件更新</h2><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>仓库</th><th>最新Release</th><th>发布日期</th><th>最近推送</th><th>错误/备注</th></tr>{component_rows}</table></section><p style='color:#5d6b82;font-size:12px'>{html.escape(str(report.get('disclaimer') or ''))}</p></main></body></html>"""
 
 
 def send_email(report: dict[str, Any], content: str) -> None:

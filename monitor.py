@@ -26,6 +26,7 @@ import pytz
 import requests
 
 from ai_client import generate_ai_summary
+from connectors import hithink
 from connectors import xingyao as xingyao_connector
 from emailer import EmailNotifier
 
@@ -1447,6 +1448,7 @@ def run_broad_market_scan(watchlist: Dict) -> Dict:
     failures = []
     source_counts = {}
     raw_seen_codes = set()
+    primary_changes = {}
     seen_codes = set()
     total_rows_seen = 0
     breadth = {"advancers": 0, "decliners": 0, "flat": 0, "sample_rows": 0, "total_amount": 0.0}
@@ -1465,6 +1467,7 @@ def run_broad_market_scan(watchlist: Dict) -> Dict:
         pct = safe_float(row.get("f3") if row.get("f3") is not None else row.get("pct_change"))
         if pct is None:
             return
+        primary_changes[code] = pct
         breadth["sample_rows"] += 1
         if pct > 0:
             breadth["advancers"] += 1
@@ -1562,6 +1565,7 @@ def run_broad_market_scan(watchlist: Dict) -> Dict:
         "sources": sources,
         "source_counts": source_counts,
         "scanned_count": total_rows_seen,
+        "verification": hithink.verify_breadth(primary_changes, min_rows),
         "missing_estimate": max(min_rows - total_rows_seen, 0),
         "scan_capacity": max_pages * page_size * max(len(sources), 1),
         "candidate_count": len(seen_codes),
@@ -2361,6 +2365,9 @@ def risk_budget_dashboard(report: Dict) -> Dict:
 
 def broad_market_coverage_gate(report: Dict) -> Dict:
     broad_scan = report.get("broad_market_scan") or {}
+    verification = broad_scan.get("verification") or {}
+    if verification.get("status") == "conflict":
+        return {"blocked": True, "level": "SOURCE_CONFLICT", "reason": verification.get("note") or "行情源判断冲突"}
     if not broad_scan.get("enabled"):
         return {
             "blocked": True,
@@ -4107,7 +4114,7 @@ def generate_markdown_report(report: Dict, subject: str) -> str:
 
     ai_summary = report.get("ai_summary")
     if ai_summary:
-        lines.extend(["", "## AI 策略简报", "", str(ai_summary).strip()])
+        lines.extend(["", "## AI 市场解读（辅助复核）", "", str(ai_summary).strip()])
 
     if report.get("failures"):
         lines.extend(["", "## 数据缺口", ""])
@@ -4486,7 +4493,7 @@ def generate_html_email(report: Dict) -> str:
     if ai_summary:
         ai_html = f"""
         <div class="ai">
-            <h3>AI 策略简报</h3>
+            <h3>AI 市场解读（辅助复核）</h3>
             <div style="white-space: pre-wrap;">{html.escape(ai_summary)}</div>
         </div>
         """

@@ -155,7 +155,7 @@ def build_scan_summary(payload: dict, scan: dict) -> dict:
         "gate_open": gate_open,
         "gate_reason": gate_reason,
         "candidates": candidates,
-        "actionable_candidates": (tiers.get("actionable") or [])[:3],
+        "actionable_candidates": (tiers.get("actionable") or [])[:3] if gate_open else [],
         "strong_industries": strong,
         "weak_industries": weak,
     }
@@ -241,7 +241,9 @@ def build_html(payload: dict, scan: dict, summary: dict, intraday: bool = False)
     generated_at = fmt_beijing_time(payload.get("generated_at"))
     status = payload.get("status") or {}
     gate_color = "#18794e" if summary["gate_open"] else "#b42318"
-    gate_label = "允许进入次日人工复核" if summary["gate_open"] else "停止新增风险"
+    advice = summary["decision"]["advice"]
+    gate_label = advice["action"]
+    verification = summary["decision"]["verification"]
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"></head>
 <body style="margin:0;background:#f4f6f8;color:#172033;font:14px Arial,'Microsoft YaHei',sans-serif;line-height:1.55">
@@ -250,7 +252,9 @@ def build_html(payload: dict, scan: dict, summary: dict, intraday: bool = False)
       <h1 style="margin:0;font-size:24px">Niki 投资决策工作台</h1>
       <p style="color:#5d6b82">{'盘中动作卡扫描' if intraday else '盘后全市场扫描'} | {html.escape(generated_at)}</p>
       <div style="background:#eef5ff;border:1px solid #bdd3f4;padding:12px;border-radius:6px">
-        <strong>使用顺序：</strong>先核对券商 App 的账户与可卖份额，再处理已有持仓；扫描报告用于建立次日观察池，不构成买入指令。
+        <strong>{html.escape(advice["owner"])}建议 · {html.escape(gate_label)}</strong>
+        <br>{html.escape(summary["gate_reason"])}。{html.escape(advice["next"])}。最终由你决定。
+        <br>{html.escape(verification.get("note") or "行情源核验待更新")}
       </div>
 
       <h2 style="font-size:17px;margin-top:22px">1. 大盘与止跌（市场代理，非持仓）</h2>

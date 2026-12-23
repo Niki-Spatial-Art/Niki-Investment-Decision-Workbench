@@ -2,6 +2,10 @@
   "name": "Whole Market Funnel Watch",
   "description": "全市场行业初筛 + 可替换深度研究模块。只输出观察、等待和人工复核，不构成交易指令；梅森规则仅作公开研究标签。",
   "benchmark": "510300",
+  "hithink_boards": {
+    "industry": ["银行", "煤炭开采加工", "贵金属", "小金属", "通信设备", "半导体", "元件"],
+    "cn_concept": ["CPO概念", "光模块", "PCB概念", "稀土永磁"]
+  },
   "skip_if_not_a_share_trading_day": true,
   "history_retention_days": 365,
   "sector_rules": {

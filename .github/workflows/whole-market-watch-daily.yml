@@ -56,6 +56,7 @@ jobs:
             python tools/whole_market_watch_report.py --email $([[ "${{ inputs.refresh_existing_today }}" != "true" ]] && echo --skip-existing-today)
           fi
         env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
           WHOLE_MARKET_RECIPIENT_EMAIL: ${{ secrets.WHOLE_MARKET_RECIPIENT_EMAIL }}
