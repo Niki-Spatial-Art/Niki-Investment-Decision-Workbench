@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T23:56:47+08:00",
+  "generated_at": "2026-12-26T00:50:55+08:00",
   "method": {
     "signal_timing": "收盘计算信号，下一交易日收益开始计入，避免未来函数",
     "deep": "约每60个交易日重评，MA60/相对强弱为主，偏长期埋伏",
@@ -10,20 +10,20 @@
     "limitations": "价格/成交回测不能验证产业、估值、财报披露时点、停牌、涨跌停成交和真实滑点；不能保证未来收益。样本来自可获得的公开历史，个股篮子存在幸存者偏差。历史组合结果不能直接转化为当前买入金额。"
   },
   "history": {
-    "start": "2021-12-20",
-    "end": "2026-12-18",
-    "sessions": 1211
+    "start": "2021-12-27",
+    "end": "2026-12-24",
+    "sessions": 1209
   },
   "benchmark": {
     "full_period": {
-      "start_date": "2021-12-20",
-      "end_date": "2026-12-18",
-      "cumulative_return_pct": -9.283008943053217,
-      "annualized_return_pct": -2.0085809946001287,
-      "max_drawdown_pct": -33.181975266287736,
-      "annualized_volatility_pct": 18.099644689176834,
-      "sharpe": -0.019180793596348746,
-      "positive_days_pct": 47.768595041322314
+      "start_date": "2021-12-27",
+      "end_date": "2026-12-24",
+      "cumulative_return_pct": -11.521811532340509,
+      "annualized_return_pct": -2.521341671849986,
+      "max_drawdown_pct": -33.18198227216161,
+      "annualized_volatility_pct": 18.116486126808404,
+      "sharpe": -0.04963024949760046,
+      "positive_days_pct": 47.599337748344375
     }
   },
   "scenarios": {
@@ -37,34 +37,9 @@
       },
       "market_filter": "none",
       "gate_scale": 0.0,
-      "trade_events": 519,
-      "turnover": 66.24166666666653,
+      "trade_events": 514,
+      "turnover": 64.04166666666656,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "entries": [],
-          "exits": [
-            "300476",
-            "300502",
-            "600111",
-            "688008"
-          ],
-          "positions": {},
-          "turnover": 0.20000000000000004,
-          "action": "退出/减仓"
-        },
-        {
-          "date": "2026-11-20",
-          "entries": [
-            "600301"
-          ],
-          "exits": [],
-          "positions": {
-            "600301": 0.05
-          },
-          "turnover": 0.05,
-          "action": "进入/加仓"
-        },
         {
           "date": "2026-11-24",
           "entries": [],
@@ -72,7 +47,7 @@
             "600301"
           ],
           "positions": {},
-          "turnover": 0.05,
+          "turnover": 0.2,
           "action": "退出/减仓"
         },
         {
@@ -138,12 +113,12 @@
           ],
           "exits": [],
           "positions": {
-            "600301": 0.35,
-            "300476": 0.05,
-            "300394": 0.05,
-            "688008": 0.05
+            "600301": 0.0125,
+            "688008": 0.0125,
+            "300476": 0.0125,
+            "300394": 0.0125
           },
-          "turnover": 0.5,
+          "turnover": 0.05,
           "action": "进入/加仓"
         },
         {
@@ -157,11 +132,11 @@
             "688008"
           ],
           "positions": {
-            "600301": 0.36666666666666664,
-            "300476": 0.06666666666666667,
-            "300394": 0.06666666666666667
+            "600301": 0.016666666666666666,
+            "300476": 0.016666666666666666,
+            "300394": 0.016666666666666666
           },
-          "turnover": 0.09999999999999999,
+          "turnover": 0.024999999999999998,
           "action": "调仓"
         },
         {
@@ -174,72 +149,112 @@
             "600301"
           ],
           "positions": {
-            "300476": 0.1,
-            "300394": 0.1
+            "300476": 0.025,
+            "300394": 0.025
           },
-          "turnover": 0.4333333333333333,
+          "turnover": 0.03333333333333334,
+          "action": "调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "entries": [
+            "002463",
+            "300502",
+            "600183",
+            "600549",
+            "688008"
+          ],
+          "exits": [
+            "300394",
+            "300476"
+          ],
+          "positions": {
+            "688008": 0.05,
+            "600549": 0.05,
+            "600183": 0.0375,
+            "300502": 0.05,
+            "002463": 0.0125
+          },
+          "turnover": 0.25000000000000006,
+          "action": "调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "entries": [
+            "600549"
+          ],
+          "exits": [
+            "002463",
+            "300502",
+            "600183",
+            "688008"
+          ],
+          "positions": {
+            "600549": 0.2
+          },
+          "turnover": 0.3,
           "action": "调仓"
         }
       ],
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 67.81600294031638,
-        "annualized_return_pct": 11.384510757912626,
-        "max_drawdown_pct": -19.646402890302216,
-        "annualized_volatility_pct": 18.095372685692183,
-        "sharpe": 0.6862723805713858,
-        "positive_days_pct": 40.0,
-        "hypothetical_pnl": 339080.0147015819,
-        "hypothetical_end_value": 839080.0147015819
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 87.72695805126509,
+        "annualized_return_pct": 14.040783842698401,
+        "max_drawdown_pct": -20.11255247953909,
+        "annualized_volatility_pct": 19.037365458594127,
+        "sharpe": 0.7851771134790781,
+        "positive_days_pct": 40.31456953642384,
+        "hypothetical_pnl": 438634.79025632545,
+        "hypothetical_end_value": 938634.7902563254
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 14.661207543935383,
-        "annualized_return_pct": 34.95831873284008,
-        "max_drawdown_pct": -11.996430661680735,
-        "annualized_volatility_pct": 22.633165027903487,
-        "sharpe": 1.4386166771701192,
-        "positive_days_pct": 54.78260869565217,
-        "hypothetical_pnl": 73306.03771967693,
-        "hypothetical_end_value": 573306.037719677
+        "cumulative_return_pct": 34.784716476013756,
+        "annualized_return_pct": 92.34553918003165,
+        "max_drawdown_pct": -14.31527321758711,
+        "annualized_volatility_pct": 28.120108360964757,
+        "sharpe": 2.469091504152502,
+        "positive_days_pct": 56.52173913043478,
+        "hypothetical_pnl": 173923.58238006878,
+        "hypothetical_end_value": 673923.5823800687
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -7.389332940137628,
-        "annualized_return_pct": -8.000183374411662,
-        "max_drawdown_pct": -19.646402890302216,
-        "annualized_volatility_pct": 19.10884830149138,
-        "sharpe": -0.3402555594674772,
-        "positive_days_pct": 34.91379310344828,
-        "hypothetical_pnl": -36946.66470068814,
-        "hypothetical_end_value": 463053.33529931185
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 7.834659234867214,
+        "annualized_return_pct": 8.424673920531923,
+        "max_drawdown_pct": -20.11255247953909,
+        "annualized_volatility_pct": 22.604659813774802,
+        "sharpe": 0.4706001754420156,
+        "positive_days_pct": 36.17021276595745,
+        "hypothetical_pnl": 39173.29617433607,
+        "hypothetical_end_value": 539173.2961743361
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 48.245602418243784,
-        "annualized_return_pct": 14.043208796231688,
-        "max_drawdown_pct": -19.646402890302216,
-        "annualized_volatility_pct": 18.663137845690677,
-        "sharpe": 0.7974735517845738,
-        "positive_days_pct": 41.72185430463576,
-        "hypothetical_pnl": 241228.0120912189,
-        "hypothetical_end_value": 741228.012091219
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 74.93402153394591,
+        "annualized_return_pct": 20.52172046434737,
+        "max_drawdown_pct": -20.11255247953909,
+        "annualized_volatility_pct": 19.968306579644587,
+        "sharpe": 1.034638462776396,
+        "positive_days_pct": 42.78145695364238,
+        "hypothetical_pnl": 374670.1076697295,
+        "hypothetical_end_value": 874670.1076697295
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 67.81600294031638,
-        "annualized_return_pct": 11.384510757912626,
-        "max_drawdown_pct": -19.646402890302216,
-        "annualized_volatility_pct": 18.095372685692183,
-        "sharpe": 0.6862723805713858,
-        "positive_days_pct": 40.0,
-        "hypothetical_pnl": 339080.0147015819,
-        "hypothetical_end_value": 839080.0147015819
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 87.72695805126509,
+        "annualized_return_pct": 14.040783842698401,
+        "max_drawdown_pct": -20.11255247953909,
+        "annualized_volatility_pct": 19.037365458594127,
+        "sharpe": 0.7851771134790781,
+        "positive_days_pct": 40.31456953642384,
+        "hypothetical_pnl": 438634.79025632545,
+        "hypothetical_end_value": 938634.7902563254
       }
     },
     "balanced": {
@@ -252,34 +267,9 @@
       },
       "market_filter": "none",
       "gate_scale": 0.0,
-      "trade_events": 519,
-      "turnover": 104.76666666666655,
+      "trade_events": 514,
+      "turnover": 101.8833333333332,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "entries": [],
-          "exits": [
-            "300476",
-            "300502",
-            "600111",
-            "688008"
-          ],
-          "positions": {},
-          "turnover": 0.30000000000000004,
-          "action": "退出/减仓"
-        },
-        {
-          "date": "2026-11-20",
-          "entries": [
-            "600301"
-          ],
-          "exits": [],
-          "positions": {
-            "600301": 0.1
-          },
-          "turnover": 0.1,
-          "action": "进入/加仓"
-        },
         {
           "date": "2026-11-24",
           "entries": [],
@@ -287,7 +277,7 @@
             "600301"
           ],
           "positions": {},
-          "turnover": 0.1,
+          "turnover": 0.30000000000000004,
           "action": "退出/减仓"
         },
         {
@@ -353,12 +343,12 @@
           ],
           "exits": [],
           "positions": {
-            "600301": 0.47500000000000003,
-            "300476": 0.07500000000000001,
-            "300394": 0.07500000000000001,
-            "688008": 0.07500000000000001
+            "600301": 0.025,
+            "688008": 0.025,
+            "300476": 0.025,
+            "300394": 0.025
           },
-          "turnover": 0.7000000000000001,
+          "turnover": 0.1,
           "action": "进入/加仓"
         },
         {
@@ -372,11 +362,11 @@
             "688008"
           ],
           "positions": {
-            "600301": 0.5,
-            "300476": 0.1,
-            "300394": 0.1
+            "600301": 0.03333333333333333,
+            "300476": 0.03333333333333333,
+            "300394": 0.03333333333333333
           },
-          "turnover": 0.14999999999999997,
+          "turnover": 0.049999999999999996,
           "action": "调仓"
         },
         {
@@ -389,72 +379,112 @@
             "600301"
           ],
           "positions": {
-            "300476": 0.15000000000000002,
-            "300394": 0.15000000000000002
+            "300476": 0.05,
+            "300394": 0.05
           },
-          "turnover": 0.6000000000000001,
+          "turnover": 0.06666666666666668,
+          "action": "调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "entries": [
+            "002463",
+            "300502",
+            "600183",
+            "600549",
+            "688008"
+          ],
+          "exits": [
+            "300394",
+            "300476"
+          ],
+          "positions": {
+            "688008": 0.07500000000000001,
+            "600549": 0.07500000000000001,
+            "600183": 0.05,
+            "300502": 0.07500000000000001,
+            "002463": 0.025
+          },
+          "turnover": 0.4,
+          "action": "调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "entries": [
+            "600549"
+          ],
+          "exits": [
+            "002463",
+            "300502",
+            "600183",
+            "688008"
+          ],
+          "positions": {
+            "600549": 0.30000000000000004
+          },
+          "turnover": 0.45000000000000007,
           "action": "调仓"
         }
       ],
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 98.78120839162034,
-        "annualized_return_pct": 15.38277429904793,
-        "max_drawdown_pct": -27.489010210255806,
-        "annualized_volatility_pct": 25.067020465551625,
-        "sharpe": 0.6960312247187358,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 493906.0419581017,
-        "hypothetical_end_value": 993906.0419581017
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 128.1504260803222,
+        "annualized_return_pct": 18.77588666845522,
+        "max_drawdown_pct": -28.25191182751614,
+        "annualized_volatility_pct": 26.32824781907093,
+        "sharpe": 0.7848119946843825,
+        "positive_days_pct": 40.397350993377486,
+        "hypothetical_pnl": 640752.1304016111,
+        "hypothetical_end_value": 1140752.130401611
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 23.1833664665809,
-        "annualized_return_pct": 57.916366178155656,
-        "max_drawdown_pct": -15.974611157926166,
-        "annualized_volatility_pct": 31.44454523768377,
-        "sharpe": 1.6117146115583967,
-        "positive_days_pct": 55.65217391304348,
-        "hypothetical_pnl": 115916.8323329045,
-        "hypothetical_end_value": 615916.8323329045
+        "cumulative_return_pct": 52.294280999924545,
+        "annualized_return_pct": 151.37110586607983,
+        "max_drawdown_pct": -19.059953812490548,
+        "annualized_volatility_pct": 38.8251253146496,
+        "sharpe": 2.5713091346264,
+        "positive_days_pct": 56.52173913043478,
+        "hypothetical_pnl": 261471.40499962273,
+        "hypothetical_end_value": 761471.4049996227
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -9.980328994970456,
-        "annualized_return_pct": -10.792577322547558,
-        "max_drawdown_pct": -27.489010210255806,
-        "annualized_volatility_pct": 26.558928621309878,
-        "sharpe": -0.2961434110191767,
-        "positive_days_pct": 34.91379310344828,
-        "hypothetical_pnl": -49901.64497485229,
-        "hypothetical_end_value": 450098.3550251477
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 9.503933447707524,
+        "annualized_return_pct": 10.22550120309893,
+        "max_drawdown_pct": -28.25191182751614,
+        "annualized_volatility_pct": 31.210361380767548,
+        "sharpe": 0.46750467659367756,
+        "positive_days_pct": 36.59574468085106,
+        "hypothetical_pnl": 47519.66723853762,
+        "hypothetical_end_value": 547519.6672385376
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 72.34492322841521,
-        "annualized_return_pct": 19.923382220350483,
-        "max_drawdown_pct": -27.489010210255806,
-        "annualized_volatility_pct": 25.973631644133853,
-        "sharpe": 0.8293686395449921,
-        "positive_days_pct": 41.72185430463576,
-        "hypothetical_pnl": 361724.6161420761,
-        "hypothetical_end_value": 861724.6161420761
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 113.39172504881874,
+        "annualized_return_pct": 28.78675197282088,
+        "max_drawdown_pct": -28.25191182751614,
+        "annualized_volatility_pct": 27.743477086461482,
+        "sharpe": 1.0504293710487131,
+        "positive_days_pct": 42.91390728476821,
+        "hypothetical_pnl": 566958.6252440937,
+        "hypothetical_end_value": 1066958.6252440936
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 98.78120839162034,
-        "annualized_return_pct": 15.38277429904793,
-        "max_drawdown_pct": -27.489010210255806,
-        "annualized_volatility_pct": 25.067020465551625,
-        "sharpe": 0.6960312247187358,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 493906.0419581017,
-        "hypothetical_end_value": 993906.0419581017
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 128.1504260803222,
+        "annualized_return_pct": 18.77588666845522,
+        "max_drawdown_pct": -28.25191182751614,
+        "annualized_volatility_pct": 26.32824781907093,
+        "sharpe": 0.7848119946843825,
+        "positive_days_pct": 40.397350993377486,
+        "hypothetical_pnl": 640752.1304016111,
+        "hypothetical_end_value": 1140752.130401611
       }
     },
     "aggressive_research": {
@@ -467,34 +497,9 @@
       },
       "market_filter": "none",
       "gate_scale": 0.0,
-      "trade_events": 519,
-      "turnover": 140.73333333333352,
+      "trade_events": 514,
+      "turnover": 137.35000000000028,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "entries": [],
-          "exits": [
-            "300476",
-            "300502",
-            "600111",
-            "688008"
-          ],
-          "positions": {},
-          "turnover": 0.3999999999999999,
-          "action": "退出/减仓"
-        },
-        {
-          "date": "2026-11-20",
-          "entries": [
-            "600301"
-          ],
-          "exits": [],
-          "positions": {
-            "600301": 0.15
-          },
-          "turnover": 0.15,
-          "action": "进入/加仓"
-        },
         {
           "date": "2026-11-24",
           "entries": [],
@@ -502,7 +507,7 @@
             "600301"
           ],
           "positions": {},
-          "turnover": 0.15,
+          "turnover": 0.4,
           "action": "退出/减仓"
         },
         {
@@ -568,12 +573,12 @@
           ],
           "exits": [],
           "positions": {
-            "600301": 0.5499999999999999,
-            "300476": 0.1,
-            "300394": 0.1,
-            "688008": 0.1
+            "600301": 0.0375,
+            "688008": 0.0375,
+            "300476": 0.0375,
+            "300394": 0.0375
           },
-          "turnover": 0.85,
+          "turnover": 0.15,
           "action": "进入/加仓"
         },
         {
@@ -587,11 +592,11 @@
             "688008"
           ],
           "positions": {
-            "600301": 0.5833333333333334,
-            "300476": 0.13333333333333333,
-            "300394": 0.13333333333333333
+            "600301": 0.049999999999999996,
+            "300476": 0.049999999999999996,
+            "300394": 0.049999999999999996
           },
-          "turnover": 0.2000000000000001,
+          "turnover": 0.07499999999999998,
           "action": "调仓"
         },
         {
@@ -604,72 +609,112 @@
             "600301"
           ],
           "positions": {
-            "300476": 0.2,
-            "300394": 0.2
+            "300476": 0.075,
+            "300394": 0.075
           },
-          "turnover": 0.7166666666666667,
+          "turnover": 0.1,
+          "action": "调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "entries": [
+            "002463",
+            "300502",
+            "600183",
+            "600549",
+            "688008"
+          ],
+          "exits": [
+            "300394",
+            "300476"
+          ],
+          "positions": {
+            "688008": 0.1,
+            "600549": 0.1,
+            "600183": 0.0625,
+            "300502": 0.1,
+            "002463": 0.0375
+          },
+          "turnover": 0.5499999999999999,
+          "action": "调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "entries": [
+            "600549"
+          ],
+          "exits": [
+            "002463",
+            "300502",
+            "600183",
+            "688008"
+          ],
+          "positions": {
+            "600549": 0.4
+          },
+          "turnover": 0.6000000000000001,
           "action": "调仓"
         }
       ],
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 124.65724356964158,
-        "annualized_return_pct": 18.361159964937745,
-        "max_drawdown_pct": -33.37684720501889,
-        "annualized_volatility_pct": 29.894498012208597,
-        "sharpe": 0.7131838045508152,
-        "positive_days_pct": 40.413223140495866,
-        "hypothetical_pnl": 623286.2178482079,
-        "hypothetical_end_value": 1123286.2178482078
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 154.5223667348703,
+        "annualized_return_pct": 21.517323542635136,
+        "max_drawdown_pct": -34.48567465203401,
+        "annualized_volatility_pct": 31.425562400306184,
+        "sharpe": 0.7766949914395512,
+        "positive_days_pct": 40.2317880794702,
+        "hypothetical_pnl": 772611.8336743515,
+        "hypothetical_end_value": 1272611.8336743515
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 31.803972055650753,
-        "annualized_return_pct": 83.14701297170693,
-        "max_drawdown_pct": -18.18318235945907,
-        "annualized_volatility_pct": 37.7582854109102,
-        "sharpe": 1.7935624762581093,
-        "positive_days_pct": 56.52173913043478,
-        "hypothetical_pnl": 159019.86027825376,
-        "hypothetical_end_value": 659019.8602782538
+        "cumulative_return_pct": 67.06410595494002,
+        "annualized_return_pct": 207.89654646334995,
+        "max_drawdown_pct": -22.15364450371081,
+        "annualized_volatility_pct": 46.485810181132905,
+        "sharpe": 2.65524869660988,
+        "positive_days_pct": 55.65217391304348,
+        "hypothetical_pnl": 335320.5297747001,
+        "hypothetical_end_value": 835320.5297747001
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -11.263317486259849,
-        "annualized_return_pct": -12.172741786170748,
-        "max_drawdown_pct": -33.37684720501889,
-        "annualized_volatility_pct": 31.927512342215692,
-        "sharpe": -0.24531660519688345,
-        "positive_days_pct": 35.3448275862069,
-        "hypothetical_pnl": -56316.587431299246,
-        "hypothetical_end_value": 443683.41256870073
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 9.733395403240452,
+        "annualized_return_pct": 10.473202696965167,
+        "max_drawdown_pct": -34.48567465203401,
+        "annualized_volatility_pct": 37.3033355143802,
+        "sharpe": 0.4528121817809551,
+        "positive_days_pct": 36.17021276595745,
+        "hypothetical_pnl": 48666.97701620226,
+        "hypothetical_end_value": 548666.9770162023
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 96.55221632392276,
-        "annualized_return_pct": 25.301293012415215,
-        "max_drawdown_pct": -33.37684720501889,
-        "annualized_volatility_pct": 31.22712122229343,
-        "sharpe": 0.8783690351182342,
-        "positive_days_pct": 42.25165562913907,
-        "hypothetical_pnl": 482761.08161961386,
-        "hypothetical_end_value": 982761.0816196138
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 143.57722181098467,
+        "annualized_return_pct": 34.601404454576155,
+        "max_drawdown_pct": -34.48567465203401,
+        "annualized_volatility_pct": 33.32435414137231,
+        "sharpe": 1.0579037445626676,
+        "positive_days_pct": 42.91390728476821,
+        "hypothetical_pnl": 717886.1090549233,
+        "hypothetical_end_value": 1217886.1090549233
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 124.65724356964158,
-        "annualized_return_pct": 18.361159964937745,
-        "max_drawdown_pct": -33.37684720501889,
-        "annualized_volatility_pct": 29.894498012208597,
-        "sharpe": 0.7131838045508152,
-        "positive_days_pct": 40.413223140495866,
-        "hypothetical_pnl": 623286.2178482079,
-        "hypothetical_end_value": 1123286.2178482078
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 154.5223667348703,
+        "annualized_return_pct": 21.517323542635136,
+        "max_drawdown_pct": -34.48567465203401,
+        "annualized_volatility_pct": 31.425562400306184,
+        "sharpe": 0.7766949914395512,
+        "positive_days_pct": 40.2317880794702,
+        "hypothetical_pnl": 772611.8336743515,
+        "hypothetical_end_value": 1272611.8336743515
       }
     },
     "risk_capped": {
@@ -682,29 +727,31 @@
       },
       "market_filter": "benchmark_ma20",
       "gate_scale": 0.0,
-      "trade_events": 341,
-      "turnover": 52.875000000000036,
+      "trade_events": 340,
+      "turnover": 53.350000000000016,
       "last_decisions": [
         {
           "date": "2026-06-26",
           "entries": [
-            "000960",
             "300308",
-            "300502",
+            "600183",
+            "600301",
             "600549",
             "688008"
           ],
           "exits": [
+            "300394",
             "300476"
           ],
           "positions": {
-            "000960": 0.06666666666666667,
-            "688008": 0.08333333333333333,
-            "300502": 0.16666666666666669,
-            "300308": 0.016666666666666666,
-            "600549": 0.016666666666666666
+            "600301": 0.06666666666666667,
+            "300394": 0.06666666666666667,
+            "688008": 0.11666666666666667,
+            "600549": 0.05,
+            "600183": 0.03333333333333333,
+            "300308": 0.016666666666666666
           },
-          "turnover": 0.12499999999999999,
+          "turnover": 0.14166666666666666,
           "action": "调仓"
         },
         {
@@ -717,31 +764,32 @@
             "300308"
           ],
           "positions": {
-            "000960": 0.06666666666666667,
-            "688008": 0.09166666666666667,
-            "300502": 0.16666666666666669,
-            "600549": 0.025
+            "600301": 0.06666666666666667,
+            "300394": 0.06666666666666667,
+            "688008": 0.125,
+            "600549": 0.058333333333333334,
+            "600183": 0.03333333333333333
           },
-          "turnover": 0.03333333333333335,
+          "turnover": 0.033333333333333326,
           "action": "调仓"
         },
         {
           "date": "2026-07-02",
           "entries": [],
           "exits": [
-            "000960",
-            "300502",
+            "300394",
+            "600183",
+            "600301",
             "600549",
             "688008"
           ],
           "positions": {
-            "000960": 0.0,
+            "600301": 0.0,
             "688008": 0.0,
-            "300502": 0.0,
             "600549": 0.0,
             "002916": 0.0
           },
-          "turnover": 0.35,
+          "turnover": 0.35000000000000003,
           "action": "退出/减仓"
         },
         {
@@ -760,7 +808,6 @@
           "date": "2026-08-13",
           "entries": [
             "002463",
-            "002916",
             "300502",
             "600549",
             "688008"
@@ -769,14 +816,12 @@
             "600111"
           ],
           "positions": {
-            "688008": 0.04583333333333334,
-            "600111": 0.03333333333333333,
-            "002916": 0.03333333333333333,
+            "688008": 0.0125,
             "002463": 0.0125,
             "600549": 0.0125,
             "300502": 0.0125
           },
-          "turnover": 0.13333333333333333,
+          "turnover": 0.09999999999999999,
           "action": "调仓"
         },
         {
@@ -790,9 +835,7 @@
             "300502"
           ],
           "positions": {
-            "688008": 0.058333333333333334,
-            "600111": 0.03333333333333333,
-            "002916": 0.03333333333333333,
+            "688008": 0.025,
             "600549": 0.025
           },
           "turnover": 0.05,
@@ -801,34 +844,27 @@
         {
           "date": "2026-08-18",
           "entries": [
-            "002916",
-            "600111",
             "600549"
           ],
           "exits": [
             "688008"
           ],
           "positions": {
-            "600111": 0.05,
-            "002916": 0.05,
             "600549": 0.05
           },
-          "turnover": 0.11666666666666667,
+          "turnover": 0.05,
           "action": "调仓"
         },
         {
           "date": "2026-08-19",
           "entries": [],
           "exits": [
-            "002916",
-            "600111",
             "600549"
           ],
           "positions": {
-            "600111": 0.0,
             "600549": 0.0
           },
-          "turnover": 0.15000000000000002,
+          "turnover": 0.05,
           "action": "退出/减仓"
         },
         {
@@ -855,64 +891,64 @@
         }
       ],
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 18.077963275121768,
-        "annualized_return_pct": 3.521416881457129,
-        "max_drawdown_pct": -26.31964259999746,
-        "annualized_volatility_pct": 9.318301925224567,
-        "sharpe": 0.41801440178950233,
-        "positive_days_pct": 20.165289256198346,
-        "hypothetical_pnl": 90389.81637560883,
-        "hypothetical_end_value": 590389.8163756088
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 26.83301138644738,
+        "annualized_return_pct": 5.083666083937866,
+        "max_drawdown_pct": -25.539106638810782,
+        "annualized_volatility_pct": 9.87927404717048,
+        "sharpe": 0.5512984217180315,
+        "positive_days_pct": 20.1158940397351,
+        "hypothetical_pnl": 134165.0569322369,
+        "hypothetical_end_value": 634165.0569322369
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 13.15586558344981,
-        "annualized_return_pct": 31.10606999746295,
-        "max_drawdown_pct": -5.225121660164311,
-        "annualized_volatility_pct": 12.18288823191116,
-        "sharpe": 2.2851967581823778,
+        "cumulative_return_pct": 21.864351635200883,
+        "annualized_return_pct": 54.2346481723684,
+        "max_drawdown_pct": -3.477812696882532,
+        "annualized_volatility_pct": 14.773341692182962,
+        "sharpe": 3.0091899564141107,
         "positive_days_pct": 38.26086956521739,
-        "hypothetical_pnl": 65779.32791724906,
-        "hypothetical_end_value": 565779.3279172491
+        "hypothetical_pnl": 109321.75817600441,
+        "hypothetical_end_value": 609321.7581760044
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 7.207996989668652,
-        "annualized_return_pct": 7.853184704763283,
-        "max_drawdown_pct": -6.006548087149954,
-        "annualized_volatility_pct": 9.527630375349732,
-        "sharpe": 0.8413952878174427,
-        "positive_days_pct": 20.25862068965517,
-        "hypothetical_pnl": 36039.98494834326,
-        "hypothetical_end_value": 536039.9849483432
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 16.76476144803225,
+        "annualized_return_pct": 18.08130940060466,
+        "max_drawdown_pct": -4.259389144259973,
+        "annualized_volatility_pct": 11.028672424084766,
+        "sharpe": 1.5625801603802782,
+        "positive_days_pct": 20.0,
+        "hypothetical_pnl": 83823.80724016126,
+        "hypothetical_end_value": 583823.8072401612
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 16.484672450223204,
-        "annualized_return_pct": 5.2249800324567275,
-        "max_drawdown_pct": -17.52587806158248,
-        "annualized_volatility_pct": 10.105562762912912,
-        "sharpe": 0.5545846888261062,
-        "positive_days_pct": 23.443708609271525,
-        "hypothetical_pnl": 82423.36225111602,
-        "hypothetical_end_value": 582423.362251116
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 26.617562023008045,
+        "annualized_return_pct": 8.195674883094695,
+        "max_drawdown_pct": -16.12114912701329,
+        "annualized_volatility_pct": 10.690368822560757,
+        "sharpe": 0.7903381825419614,
+        "positive_days_pct": 23.973509933774835,
+        "hypothetical_pnl": 133087.81011504022,
+        "hypothetical_end_value": 633087.8101150403
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 18.077963275121768,
-        "annualized_return_pct": 3.521416881457129,
-        "max_drawdown_pct": -26.31964259999746,
-        "annualized_volatility_pct": 9.318301925224567,
-        "sharpe": 0.41801440178950233,
-        "positive_days_pct": 20.165289256198346,
-        "hypothetical_pnl": 90389.81637560883,
-        "hypothetical_end_value": 590389.8163756088
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 26.83301138644738,
+        "annualized_return_pct": 5.083666083937866,
+        "max_drawdown_pct": -25.539106638810782,
+        "annualized_volatility_pct": 9.87927404717048,
+        "sharpe": 0.5512984217180315,
+        "positive_days_pct": 20.1158940397351,
+        "hypothetical_pnl": 134165.0569322369,
+        "hypothetical_end_value": 634165.0569322369
       }
     }
   },
@@ -925,16 +961,8 @@
       },
       "cash_weight": 0.0,
       "trade_events": null,
-      "turnover": 103.48750000000003,
+      "turnover": 100.69583333333341,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "action": "底层场景组合发生调仓"
-        },
-        {
-          "date": "2026-11-20",
-          "action": "底层场景组合发生调仓"
-        },
         {
           "date": "2026-11-24",
           "action": "底层场景组合发生调仓"
@@ -966,68 +994,76 @@
         {
           "date": "2026-12-15",
           "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "底层场景组合发生调仓"
         }
       ],
       "method_note": "按底层场景逐日净收益加权复合；未把累计收益率做简单平均。",
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 95.84364596595583,
-        "annualized_return_pct": 15.025564218269881,
-        "max_drawdown_pct": -26.786909344217413,
-        "annualized_volatility_pct": 23.97149356165782,
-        "sharpe": 0.7037239092140829,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 479218.2298297791,
-        "hypothetical_end_value": 979218.2298297791
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 120.64328696337587,
+        "annualized_return_pct": 17.949762419913352,
+        "max_drawdown_pct": -27.60651334526677,
+        "annualized_volatility_pct": 25.209996362335307,
+        "sharpe": 0.7805590293006383,
+        "positive_days_pct": 40.397350993377486,
+        "hypothetical_pnl": 603216.4348168793,
+        "hypothetical_end_value": 1103216.4348168792
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 23.103339950145507,
-        "annualized_return_pct": 57.69164520725474,
-        "max_drawdown_pct": -15.135111370647735,
-        "annualized_volatility_pct": 30.160802619131484,
-        "sharpe": 1.6624606084509062,
-        "positive_days_pct": 54.78260869565217,
-        "hypothetical_pnl": 115516.69975072754,
-        "hypothetical_end_value": 615516.6997507275
+        "cumulative_return_pct": 50.35533495453806,
+        "annualized_return_pct": 144.41130484227833,
+        "max_drawdown_pct": -18.315378663490613,
+        "annualized_volatility_pct": 37.27996272927931,
+        "sharpe": 2.5866778481613255,
+        "positive_days_pct": 56.52173913043478,
+        "hypothetical_pnl": 251776.67477269028,
+        "hypothetical_end_value": 751776.6747726903
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -9.16437067650353,
-        "annualized_return_pct": -9.913932650056346,
-        "max_drawdown_pct": -26.786909344217413,
-        "annualized_volatility_pct": 25.486449075702872,
-        "sharpe": -0.28121298434316583,
-        "positive_days_pct": 34.48275862068966,
-        "hypothetical_pnl": -45821.85338251765,
-        "hypothetical_end_value": 454178.14661748236
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 9.059855011404094,
+        "annualized_return_pct": 9.74623043870153,
+        "max_drawdown_pct": -27.60651334526677,
+        "annualized_volatility_pct": 29.927478199871377,
+        "sharpe": 0.4599311948753053,
+        "positive_days_pct": 36.59574468085106,
+        "hypothetical_pnl": 45299.27505702047,
+        "hypothetical_end_value": 545299.2750570205
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 71.73788897465805,
-        "annualized_return_pct": 19.782231722586886,
-        "max_drawdown_pct": -26.786909344217413,
-        "annualized_volatility_pct": 24.92061478463156,
-        "sharpe": 0.8489416398524783,
-        "positive_days_pct": 41.72185430463576,
-        "hypothetical_pnl": 358689.44487329025,
-        "hypothetical_end_value": 858689.4448732903
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 107.82629224796976,
+        "annualized_return_pct": 27.655763756317086,
+        "max_drawdown_pct": -27.60651334526677,
+        "annualized_volatility_pct": 26.624407710930715,
+        "sharpe": 1.0500503459490271,
+        "positive_days_pct": 43.04635761589404,
+        "hypothetical_pnl": 539131.4612398488,
+        "hypothetical_end_value": 1039131.4612398488
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 95.84364596595583,
-        "annualized_return_pct": 15.025564218269881,
-        "max_drawdown_pct": -26.786909344217413,
-        "annualized_volatility_pct": 23.97149356165782,
-        "sharpe": 0.7037239092140829,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 479218.2298297791,
-        "hypothetical_end_value": 979218.2298297791
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 120.64328696337587,
+        "annualized_return_pct": 17.949762419913352,
+        "max_drawdown_pct": -27.60651334526677,
+        "annualized_volatility_pct": 25.209996362335307,
+        "sharpe": 0.7805590293006383,
+        "positive_days_pct": 40.397350993377486,
+        "hypothetical_pnl": 603216.4348168793,
+        "hypothetical_end_value": 1103216.4348168792
       }
     },
     "three_way_equal": {
@@ -1039,16 +1075,8 @@
       },
       "cash_weight": 0.0,
       "trade_events": null,
-      "turnover": 103.91392570833332,
+      "turnover": 101.091702925,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "action": "底层场景组合发生调仓"
-        },
-        {
-          "date": "2026-11-20",
-          "action": "底层场景组合发生调仓"
-        },
         {
           "date": "2026-11-24",
           "action": "底层场景组合发生调仓"
@@ -1080,68 +1108,76 @@
         {
           "date": "2026-12-15",
           "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "底层场景组合发生调仓"
         }
       ],
       "method_note": "按底层场景逐日净收益加权复合；未把累计收益率做简单平均。",
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 96.83249761908846,
-        "annualized_return_pct": 15.146280228522313,
-        "max_drawdown_pct": -27.021380550284935,
-        "annualized_volatility_pct": 24.33581721041207,
-        "sharpe": 0.7011074473029256,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 484162.48809544224,
-        "hypothetical_end_value": 984162.4880954423
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 123.13448712134299,
+        "annualized_return_pct": 18.22634001531771,
+        "max_drawdown_pct": -27.821827313357993,
+        "annualized_volatility_pct": 25.58203866217156,
+        "sharpe": 0.7820398166105956,
+        "positive_days_pct": 40.480132450331126,
+        "hypothetical_pnl": 615672.4356067149,
+        "hypothetical_end_value": 1115672.4356067148
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 23.131281393146107,
-        "annualized_return_pct": 57.770087285683516,
-        "max_drawdown_pct": -15.415745345189224,
-        "annualized_volatility_pct": 30.587312848773724,
-        "sharpe": 1.645148088146839,
-        "positive_days_pct": 55.65217391304348,
-        "hypothetical_pnl": 115656.40696573054,
-        "hypothetical_end_value": 615656.4069657305
+        "cumulative_return_pct": 51.000912731361026,
+        "annualized_return_pct": 146.71679530621472,
+        "max_drawdown_pct": -18.564229455167624,
+        "annualized_volatility_pct": 37.79426389910152,
+        "sharpe": 2.5814674355561698,
+        "positive_days_pct": 56.52173913043478,
+        "hypothetical_pnl": 255004.56365680514,
+        "hypothetical_end_value": 755004.5636568051
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -9.435849324438339,
-        "annualized_return_pct": -10.20634359960212,
-        "max_drawdown_pct": -27.021380550284935,
-        "annualized_volatility_pct": 25.842797407308403,
-        "sharpe": -0.2863401804943252,
-        "positive_days_pct": 34.91379310344828,
-        "hypothetical_pnl": -47179.2466221917,
-        "hypothetical_end_value": 452820.7533778083
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 9.20979926699248,
+        "annualized_return_pct": 9.908041719178605,
+        "max_drawdown_pct": -27.821827313357993,
+        "annualized_volatility_pct": 30.354250969498597,
+        "sharpe": 0.46253993788456615,
+        "positive_days_pct": 36.59574468085106,
+        "hypothetical_pnl": 46048.9963349624,
+        "hypothetical_end_value": 546048.9963349624
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 71.94745217600442,
-        "annualized_return_pct": 19.83099786975453,
-        "max_drawdown_pct": -27.021380550284935,
-        "annualized_volatility_pct": 25.270791530697913,
-        "sharpe": 0.8422639375154142,
-        "positive_days_pct": 41.72185430463576,
-        "hypothetical_pnl": 359737.26088002214,
-        "hypothetical_end_value": 859737.2608800221
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 109.67506928060206,
+        "annualized_return_pct": 28.033679992906624,
+        "max_drawdown_pct": -27.821827313357993,
+        "annualized_volatility_pct": 26.996711952240787,
+        "sharpe": 1.050208399422688,
+        "positive_days_pct": 43.17880794701986,
+        "hypothetical_pnl": 548375.3464030103,
+        "hypothetical_end_value": 1048375.3464030103
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 96.83249761908846,
-        "annualized_return_pct": 15.146280228522313,
-        "max_drawdown_pct": -27.021380550284935,
-        "annualized_volatility_pct": 24.33581721041207,
-        "sharpe": 0.7011074473029256,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 484162.48809544224,
-        "hypothetical_end_value": 984162.4880954423
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 123.13448712134299,
+        "annualized_return_pct": 18.22634001531771,
+        "max_drawdown_pct": -27.821827313357993,
+        "annualized_volatility_pct": 25.58203866217156,
+        "sharpe": 0.7820398166105956,
+        "positive_days_pct": 40.480132450331126,
+        "hypothetical_pnl": 615672.4356067149,
+        "hypothetical_end_value": 1115672.4356067148
       }
     },
     "four_way_equal": {
@@ -1154,16 +1190,8 @@
       },
       "cash_weight": 0.0,
       "trade_events": null,
-      "turnover": 91.15416666666667,
+      "turnover": 89.15625000000001,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "action": "底层场景组合发生调仓"
-        },
-        {
-          "date": "2026-11-20",
-          "action": "底层场景组合发生调仓"
-        },
         {
           "date": "2026-11-24",
           "action": "底层场景组合发生调仓"
@@ -1195,68 +1223,76 @@
         {
           "date": "2026-12-15",
           "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "底层场景组合发生调仓"
         }
       ],
       "method_note": "按底层场景逐日净收益加权复合；未把累计收益率做简单平均。",
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 75.89946449302307,
-        "annualized_return_pct": 12.48118497605255,
-        "max_drawdown_pct": -21.99421153543807,
-        "annualized_volatility_pct": 20.043552159898013,
-        "sharpe": 0.6870194369498751,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 379497.32246511534,
-        "hypothetical_end_value": 879497.3224651153
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 96.985651982216,
+        "annualized_return_pct": 15.191858763081578,
+        "max_drawdown_pct": -22.418461204793015,
+        "annualized_volatility_pct": 21.103861323748,
+        "sharpe": 0.7755089513192758,
+        "positive_days_pct": 40.480132450331126,
+        "hypothetical_pnl": 484928.25991108,
+        "hypothetical_end_value": 984928.25991108
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 20.8194944991299,
-        "annualized_return_pct": 51.351662804176534,
-        "max_drawdown_pct": -11.84664723425255,
-        "annualized_volatility_pct": 25.379906851165334,
-        "sharpe": 1.761257668339056,
-        "positive_days_pct": 55.65217391304348,
-        "hypothetical_pnl": 104097.47249564949,
-        "hypothetical_end_value": 604097.4724956495
+        "cumulative_return_pct": 43.608959865693194,
+        "annualized_return_pct": 121.02051410003214,
+        "max_drawdown_pct": -14.33915336605882,
+        "annualized_volatility_pct": 31.237118458396147,
+        "sharpe": 2.6983098553938127,
+        "positive_days_pct": 56.52173913043478,
+        "hypothetical_pnl": 218044.79932846595,
+        "hypothetical_end_value": 718044.799328466
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -5.19887783318792,
-        "annualized_return_pct": -5.634196958846427,
-        "max_drawdown_pct": -21.99421153543807,
-        "annualized_volatility_pct": 21.166195797782635,
-        "sharpe": -0.16751934733953003,
-        "positive_days_pct": 34.91379310344828,
-        "hypothetical_pnl": -25994.3891659396,
-        "hypothetical_end_value": 474005.6108340604
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 11.598838048242289,
+        "annualized_return_pct": 12.488310451227846,
+        "max_drawdown_pct": -22.418461204793015,
+        "annualized_volatility_pct": 24.803665939209342,
+        "sharpe": 0.5982314911685432,
+        "positive_days_pct": 36.59574468085106,
+        "hypothetical_pnl": 57994.19024121145,
+        "hypothetical_end_value": 557994.1902412114
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 57.499377758648976,
-        "annualized_return_pct": 16.371521606460227,
-        "max_drawdown_pct": -21.99421153543807,
-        "annualized_volatility_pct": 20.978001837282104,
-        "sharpe": 0.8277528243940443,
-        "positive_days_pct": 41.72185430463576,
-        "hypothetical_pnl": 287496.88879324484,
-        "hypothetical_end_value": 787496.8887932448
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 86.89701729627382,
+        "annualized_return_pct": 23.212291952620888,
+        "max_drawdown_pct": -22.418461204793015,
+        "annualized_volatility_pct": 22.37000895732585,
+        "sharpe": 1.0449873655173687,
+        "positive_days_pct": 43.17880794701986,
+        "hypothetical_pnl": 434485.0864813691,
+        "hypothetical_end_value": 934485.0864813691
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 75.89946449302307,
-        "annualized_return_pct": 12.48118497605255,
-        "max_drawdown_pct": -21.99421153543807,
-        "annualized_volatility_pct": 20.043552159898013,
-        "sharpe": 0.6870194369498751,
-        "positive_days_pct": 40.247933884297524,
-        "hypothetical_pnl": 379497.32246511534,
-        "hypothetical_end_value": 879497.3224651153
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 96.985651982216,
+        "annualized_return_pct": 15.191858763081578,
+        "max_drawdown_pct": -22.418461204793015,
+        "annualized_volatility_pct": 21.103861323748,
+        "sharpe": 0.7755089513192758,
+        "positive_days_pct": 40.480132450331126,
+        "hypothetical_pnl": 484928.25991108,
+        "hypothetical_end_value": 984928.25991108
       }
     },
     "risk_first": {
@@ -1269,16 +1305,8 @@
       },
       "cash_weight": 0.0,
       "trade_events": null,
-      "turnover": 72.78625,
+      "turnover": 71.70291666666665,
       "last_decisions": [
-        {
-          "date": "2026-11-16",
-          "action": "底层场景组合发生调仓"
-        },
-        {
-          "date": "2026-11-20",
-          "action": "底层场景组合发生调仓"
-        },
         {
           "date": "2026-11-24",
           "action": "底层场景组合发生调仓"
@@ -1310,68 +1338,76 @@
         {
           "date": "2026-12-15",
           "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "底层场景组合发生调仓"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "底层场景组合发生调仓"
         }
       ],
       "method_note": "按底层场景逐日净收益加权复合；未把累计收益率做简单平均。",
       "full_period": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 51.61612827588715,
-        "annualized_return_pct": 9.05431246576538,
-        "max_drawdown_pct": -19.891590312852557,
-        "annualized_volatility_pct": 15.052468002082831,
-        "sharpe": 0.6511438755201295,
-        "positive_days_pct": 40.16528925619834,
-        "hypothetical_pnl": 258080.64137943575,
-        "hypothetical_end_value": 758080.6413794358
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 67.32657752179922,
+        "annualized_return_pct": 11.33653901653049,
+        "max_drawdown_pct": -19.485275449521723,
+        "annualized_volatility_pct": 15.888174704289254,
+        "sharpe": 0.7553011361048598,
+        "positive_days_pct": 40.31456953642384,
+        "hypothetical_pnl": 336632.8876089961,
+        "hypothetical_end_value": 836632.8876089961
       },
       "h1_2026": {
         "start_date": "2026-01-05",
         "end_date": "2026-06-30",
-        "cumulative_return_pct": 17.08007118490551,
-        "annualized_return_pct": 41.27556311270209,
-        "max_drawdown_pct": -8.127387851441092,
-        "annualized_volatility_pct": 19.26586574300285,
-        "sharpe": 1.8911369122525727,
+        "cumulative_return_pct": 33.94902770361827,
+        "annualized_return_pct": 89.7418898470044,
+        "max_drawdown_pct": -9.270773915826647,
+        "annualized_volatility_pct": 23.592725314509067,
+        "sharpe": 2.8357692291845664,
         "positive_days_pct": 56.52173913043478,
-        "hypothetical_pnl": 85400.35592452755,
-        "hypothetical_end_value": 585400.3559245275
+        "hypothetical_pnl": 169745.13851809138,
+        "hypothetical_end_value": 669745.1385180914
       },
       "ytd": {
         "start_date": "2026-01-05",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": -0.7549218927307977,
-        "annualized_return_pct": -0.8197339241698853,
-        "max_drawdown_pct": -15.531035472994393,
-        "annualized_volatility_pct": 15.73391187234868,
-        "sharpe": 0.026678427824608122,
-        "positive_days_pct": 35.3448275862069,
-        "hypothetical_pnl": -3774.6094636539883,
-        "hypothetical_end_value": 496225.390536346
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 13.376488034637536,
+        "annualized_return_pct": 14.410851312141236,
+        "max_drawdown_pct": -15.465679059466474,
+        "annualized_volatility_pct": 18.39019943700754,
+        "sharpe": 0.8240161066661412,
+        "positive_days_pct": 36.59574468085106,
+        "hypothetical_pnl": 66882.44017318767,
+        "hypothetical_end_value": 566882.4401731876
       },
       "recent_three_year": {
-        "start_date": "2023-11-07",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 39.982475102646966,
-        "annualized_return_pct": 11.880838979827345,
-        "max_drawdown_pct": -15.531035472994393,
-        "annualized_volatility_pct": 15.926612322694723,
-        "sharpe": 0.7846732003083136,
-        "positive_days_pct": 41.72185430463576,
-        "hypothetical_pnl": 199912.37551323482,
-        "hypothetical_end_value": 699912.3755132349
+        "start_date": "2023-11-10",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 60.77810751650266,
+        "annualized_return_pct": 17.174565975975998,
+        "max_drawdown_pct": -15.465679059466474,
+        "annualized_volatility_pct": 16.939862603972472,
+        "sharpe": 1.0204497299751716,
+        "positive_days_pct": 42.91390728476821,
+        "hypothetical_pnl": 303890.5375825133,
+        "hypothetical_end_value": 803890.5375825133
       },
       "recent_five_year": {
-        "start_date": "2021-12-20",
-        "end_date": "2026-12-18",
-        "cumulative_return_pct": 51.61612827588715,
-        "annualized_return_pct": 9.05431246576538,
-        "max_drawdown_pct": -19.891590312852557,
-        "annualized_volatility_pct": 15.052468002082831,
-        "sharpe": 0.6511438755201295,
-        "positive_days_pct": 40.16528925619834,
-        "hypothetical_pnl": 258080.64137943575,
-        "hypothetical_end_value": 758080.6413794358
+        "start_date": "2021-12-27",
+        "end_date": "2026-12-24",
+        "cumulative_return_pct": 67.32657752179922,
+        "annualized_return_pct": 11.33653901653049,
+        "max_drawdown_pct": -19.485275449521723,
+        "annualized_volatility_pct": 15.888174704289254,
+        "sharpe": 0.7553011361048598,
+        "positive_days_pct": 40.31456953642384,
+        "hypothetical_pnl": 336632.8876089961,
+        "hypothetical_end_value": 836632.8876089961
       }
     }
   }
