@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T23:07:04+08:00",
-  "as_of_date": "2026-12-24",
+  "generated_at": "2026-12-25T23:12:08+08:00",
+  "as_of_date": "2026-12-25",
   "a_share_trading_day": true,
   "skip_reason": "",
   "market_gate": {
@@ -8,20 +8,18 @@
       "rule_version": "2026-12-23.1",
       "profile": "postclose_benchmark_ma20",
       "data": {
-        "ok": false,
-        "reasons": [
-          "全市场覆盖不足"
-        ],
-        "scanned": 300.0,
+        "ok": true,
+        "reasons": [],
+        "scanned": 5584.0,
         "target": 5000.0,
-        "classified": 298,
-        "unclassified": 2,
-        "coverage_ratio": 0.06,
+        "classified": 5382,
+        "unclassified": 202,
+        "coverage_ratio": 1.1168,
         "note": "未分类行需核对停牌、无效字段或股票范围，不自动视为平盘。"
       },
       "verification": {
         "status": "unavailable",
-        "note": "同花顺核验中断（核验超时），采用原行情源",
+        "note": "同花顺核验中断（请求或解析失败），采用原行情源",
         "stop_requests": false
       },
       "advice": {
@@ -33,158 +31,139 @@
       "market": {
         "ok": false,
         "trend_ok": false,
-        "breadth_ok": true
+        "breadth_ok": false
       },
       "open": false,
       "reasons": [
-        "全市场覆盖不足",
+        "上涨家数未占优",
         "策略趋势条件未满足"
       ],
-      "status": "等待：全市场覆盖不足；策略趋势条件未满足"
+      "status": "等待：上涨家数未占优；策略趋势条件未满足"
     },
-    "status": "等待：全市场覆盖不足；策略趋势条件未满足",
+    "status": "等待：上涨家数未占优；策略趋势条件未满足",
     "benchmark": {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.006,
-      "ma20": 4.08535,
+      "price": 3.978,
+      "ma20": 4.07605,
       "above_ma20": false,
-      "return_20d": 1.187168476888112,
-      "as_of": "20261224",
+      "return_20d": -4.42095146564151,
+      "as_of": "20261225",
       "source": "Tencent Finance quote"
     },
     "breadth": {
-      "advancers": 205,
-      "decliners": 89,
-      "flat": 4,
-      "sample_rows": 298,
-      "total_amount": 535932128479.1597
+      "advancers": 700,
+      "decliners": 4627,
+      "flat": 55,
+      "sample_rows": 5382,
+      "total_amount": 1217090098031.39
     },
-    "breadth_ok": true
+    "breadth_ok": false
   },
   "sector_funnel": {
     "research": [
       {
-        "name": "汽车零部件",
-        "count": 21,
-        "advancers": 21,
+        "name": "军工电子Ⅱ",
+        "count": 4,
+        "advancers": 4,
         "decliners": 0,
-        "amount": 32723224426.74,
-        "avg_pct": 7.84,
+        "amount": 6095519021.6,
+        "avg_pct": 3.77,
         "breadth_ratio": 1.0,
         "status": "重点研究"
       },
       {
-        "name": "通用设备",
-        "count": 15,
+        "name": "软件开发",
+        "count": 16,
         "advancers": 14,
-        "decliners": 1,
-        "amount": 20390185491.29,
-        "avg_pct": 7.26,
-        "breadth_ratio": 0.9333,
-        "status": "重点研究"
-      },
-      {
-        "name": "自动化设备",
-        "count": 12,
-        "advancers": 11,
-        "decliners": 1,
-        "amount": 24221041302.46,
-        "avg_pct": 6.7,
-        "breadth_ratio": 0.9167,
-        "status": "重点研究"
-      },
-      {
-        "name": "电池",
-        "count": 5,
-        "advancers": 3,
         "decliners": 2,
-        "amount": 12326732341.859999,
-        "avg_pct": 5.78,
-        "breadth_ratio": 0.6,
+        "amount": 23771536025.29,
+        "avg_pct": 2.88,
+        "breadth_ratio": 0.875,
         "status": "重点研究"
       },
       {
-        "name": "电机Ⅱ",
-        "count": 3,
-        "advancers": 3,
+        "name": "小金属",
+        "count": 7,
+        "advancers": 6,
+        "decliners": 1,
+        "amount": 13556406794.77,
+        "avg_pct": 2.7,
+        "breadth_ratio": 0.8571,
+        "status": "重点研究"
+      },
+      {
+        "name": "证券Ⅱ",
+        "count": 4,
+        "advancers": 4,
         "decliners": 0,
-        "amount": 4657393082.57,
-        "avg_pct": 5.05,
+        "amount": 6935203185.87,
+        "avg_pct": 1.97,
         "breadth_ratio": 1.0,
         "status": "重点研究"
       }
     ],
     "observe": [
       {
-        "name": "半导体",
-        "count": 42,
-        "advancers": 31,
-        "decliners": 11,
-        "amount": 91445840830.78,
-        "avg_pct": 1.35,
-        "breadth_ratio": 0.7381,
-        "status": "可继续观察"
-      },
-      {
-        "name": "元件",
-        "count": 10,
-        "advancers": 8,
-        "decliners": 2,
-        "amount": 21005925867.18,
-        "avg_pct": 1.24,
-        "breadth_ratio": 0.8,
-        "status": "可继续观察"
-      },
-      {
-        "name": "电子化学品Ⅱ",
-        "count": 3,
+        "name": "金属新材料",
+        "count": 4,
         "advancers": 2,
-        "decliners": 1,
-        "amount": 3704809917.6000004,
-        "avg_pct": 0.99,
-        "breadth_ratio": 0.6667,
+        "decliners": 2,
+        "amount": 6088752140.52,
+        "avg_pct": 1.93,
+        "breadth_ratio": 0.5,
         "status": "可继续观察"
       },
       {
-        "name": "贵金属",
+        "name": "电池",
+        "count": 10,
+        "advancers": 7,
+        "decliners": 2,
+        "amount": 16277010474.279999,
+        "avg_pct": 1.34,
+        "breadth_ratio": 0.7,
+        "status": "可继续观察"
+      },
+      {
+        "name": "白酒Ⅱ",
         "count": 4,
         "advancers": 3,
         "decliners": 1,
-        "amount": 7150257419.24,
-        "avg_pct": 0.97,
+        "amount": 6098478440.26,
+        "avg_pct": 0.96,
         "breadth_ratio": 0.75,
         "status": "可继续观察"
       },
       {
-        "name": "通信设备",
-        "count": 18,
+        "name": "银行Ⅱ",
+        "count": 10,
         "advancers": 9,
-        "decliners": 8,
-        "amount": 48832532153.689995,
-        "avg_pct": 0.9,
-        "breadth_ratio": 0.5,
+        "decliners": 0,
+        "amount": 17918000306.33,
+        "avg_pct": 0.88,
+        "breadth_ratio": 0.9,
         "status": "可继续观察"
       }
     ],
     "hot": []
   },
   "hithink_research": [
-    "涨停 62 家，开板 22 家，封板率 73.8%，连板 8 家",
-    "龙虎榜机构榜涉及 32 只股票",
-    "板块当日相对沪深300（9/9） 贵金属 +1.78 个百分点、PCB概念 +1.21 个百分点、半导体 +1.15 个百分点、元件 +1.07 个百分点、通信设备 +0.99 个百分点、稀土永磁 +0.29 个百分点、银行 -0.42 个百分点、小金属 -0.96 个百分点、煤炭开采加工 -1.41 个百分点",
+    "涨停 24 家，开板 15 家，封板率 61.5%，连板 7 家",
+    "龙虎榜机构榜涉及 36 只股票",
+    "板块当日相对沪深300（9/9） 稀土永磁 +1.24 个百分点、银行 +1.15 个百分点、小金属 +0.14 个百分点、煤炭开采加工 -1.12 个百分点、贵金属 -1.79 个百分点、PCB概念 -3.37 个百分点、通信设备 -3.88 个百分点、半导体 -3.95 个百分点、元件 -4.02 个百分点",
     "各主题首只样本年报归母净利润 300308.SZ 2025年 107.97 亿元、600549.SH 2025年 23.09 亿元、002463.SZ 2025年 38.22 亿元"
   ],
   "market_scan": {
-    "scanned_count": 300,
+    "scanned_count": 5584,
     "min_rows_target": 5000,
-    "missing_estimate": 4700,
+    "missing_estimate": 0,
     "sources": [
       "eastmoney",
       "sina"
     ],
     "source_counts": {
-      "eastmoney": 300
+      "eastmoney": 300,
+      "sina": 5584
     },
     "failures": [
       {
@@ -218,1206 +197,1306 @@
         "error": "502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=9&pz=100&po=1&np=1&fltt=2&invt=2&fid=f6&fs=m%3A0%2Bt%3A6%2Cm%3A0%2Bt%3A80%2Cm%3A1%2Bt%3A2%2Cm%3A1%2Bt%3A23&fields=f12%2Cf14%2Cf2%2Cf3%2Cf6%2Cf8%2Cf10%2Cf17%2Cf18%2Cf100&ut=fa5fd1943c7b386f172d6893dbfba10b"
       },
       {
-        "page": 1,
+        "page": 57,
         "source": "sina",
-        "error": "HTTPSConnectionPool(host='vip.stock.finance.sina.com.cn', port=443): Read timed out. (read timeout=3)"
+        "error": "empty page"
+      },
+      {
+        "page": 58,
+        "source": "sina",
+        "error": "empty page"
       }
     ],
-    "candidate_count": 45
+    "candidate_count": 104
   },
   "candidates": [
     {
-      "code": "002050",
-      "name": "三花智控",
+      "code": "002414",
+      "name": "高德红外",
       "board": "沪深主板",
-      "price": 36.04,
-      "pct_change": 5.01,
-      "amount": 4285342100.53,
-      "turnover": 3.23,
+      "price": 10.5,
+      "pct_change": 5.95,
+      "amount": 1155720062.35,
+      "turnover": 3.22,
+      "volume_ratio": 4.08,
+      "intraday_pct": 2.1400778210116878,
+      "industry": "军工电子Ⅱ",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 14.648705304675193,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.95%，未超过追高过滤线",
+        "成交额 11.6亿",
+        "量比 4.08",
+        "换手 3.22%",
+        "开盘后仍上涨 2.14%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：军工电子Ⅱ"
+      ]
+    },
+    {
+      "code": "601696",
+      "name": "中银证券",
+      "board": "沪深主板",
+      "price": 10.19,
+      "pct_change": 5.27,
+      "amount": 1007374872.0,
+      "turnover": 3.5,
+      "volume_ratio": 6.73,
+      "intraday_pct": 4.943357363542722,
+      "industry": "证券Ⅱ",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 14.179349169343734,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.27%，未超过追高过滤线",
+        "成交额 10.1亿",
+        "量比 6.73",
+        "换手 3.50%",
+        "开盘后仍上涨 4.94%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：证券Ⅱ"
+      ]
+    },
+    {
+      "code": "000032",
+      "name": "深桑达Ａ",
+      "board": "沪深主板",
+      "price": 11.24,
+      "pct_change": 4.36,
+      "amount": 909140471.03,
+      "turnover": 6.49,
+      "volume_ratio": 1.78,
+      "intraday_pct": 5.144995322731538,
+      "industry": "专业工程",
+      "theme_layers": [
+        "长鑫存储、国产DRAM、HBM产业链"
+      ],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 13.902761982241426,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.36%，未超过追高过滤线",
+        "成交额 9.1亿",
+        "量比 1.78",
+        "换手 6.49%",
+        "开盘后仍上涨 5.14%，承接较好",
+        "命中主题层：长鑫存储、国产DRAM、HBM产业链",
+        "行业：专业工程"
+      ]
+    },
+    {
+      "code": "688027",
+      "name": "国盾量子",
+      "board": "科创板",
+      "price": 395.0,
+      "pct_change": 4.05,
+      "amount": 1697592613.0,
+      "turnover": 5.4,
+      "volume_ratio": 1.37,
+      "intraday_pct": 4.572048817938734,
+      "industry": "通信设备",
+      "theme_layers": [
+        "量子计算/光子计算验证"
+      ],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 13.499666953495872,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.05%，未超过追高过滤线",
+        "成交额 17.0亿",
+        "量比 1.37",
+        "换手 5.40%",
+        "开盘后仍上涨 4.57%，承接较好",
+        "命中主题层：量子计算/光子计算验证",
+        "行业：通信设备"
+      ]
+    },
+    {
+      "code": "000831",
+      "name": "中国稀土",
+      "board": "沪深主板",
+      "price": 42.72,
+      "pct_change": 4.32,
+      "amount": 2375105962.28,
+      "turnover": 5.11,
+      "volume_ratio": 1.73,
+      "intraday_pct": 0.5413038361967493,
+      "industry": "小金属",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 12.831865979759197,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.32%，未超过追高过滤线",
+        "成交额 23.8亿",
+        "量比 1.73",
+        "换手 5.11%",
+        "开盘后仍上涨 0.54%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：小金属"
+      ]
+    },
+    {
+      "code": "000026",
+      "name": "飞亚达",
+      "board": "沪深主板",
+      "price": 32.89,
+      "pct_change": 6.1,
+      "amount": 1683440804.43,
+      "turnover": 14.26,
       "volume_ratio": 1.69,
-      "intraday_pct": 4.463768115942024,
-      "industry": "家电零部件Ⅱ",
-      "theme_layers": [
-        "机器人、减速器、伺服、传感器"
-      ],
+      "intraday_pct": 2.877697841726623,
+      "industry": "饰品",
+      "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 15.660261204871993,
+      "score": 12.362395699409134,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 5.01%，未超过追高过滤线",
-        "成交额 42.9亿",
+        "涨幅 6.10%，未超过追高过滤线",
+        "成交额 16.8亿",
         "量比 1.69",
-        "换手 3.23%",
-        "开盘后仍上涨 4.46%，承接较好",
-        "命中主题层：机器人、减速器、伺服、传感器",
-        "行业：家电零部件Ⅱ"
+        "换手 14.26%",
+        "开盘后仍上涨 2.88%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：饰品"
       ]
     },
     {
-      "code": "002896",
-      "name": "中大力德",
-      "board": "沪深主板",
-      "price": 63.4,
-      "pct_change": 5.49,
-      "amount": 933438901.94,
-      "turnover": 7.53,
-      "volume_ratio": 1.17,
-      "intraday_pct": 4.828042328042326,
-      "industry": "通用设备",
-      "theme_layers": [
-        "机器人、减速器、伺服、传感器"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 15.08058360675466,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.49%，未超过追高过滤线",
-        "成交额 9.3亿",
-        "量比 1.17",
-        "换手 7.53%",
-        "开盘后仍上涨 4.83%，承接较好",
-        "命中主题层：机器人、减速器、伺服、传感器",
-        "行业：通用设备"
-      ]
-    },
-    {
-      "code": "300229",
-      "name": "拓尔思",
+      "code": "300454",
+      "name": "深信服",
       "board": "创业板",
-      "price": 14.1,
-      "pct_change": 4.44,
-      "amount": 1054986159.42,
-      "turnover": 8.73,
-      "volume_ratio": 1.5,
-      "intraday_pct": 2.7696793002915276,
-      "industry": "软件开发",
-      "theme_layers": [
-        "AI应用、办公软件、教育、内容、金融科技"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 14.726345375997093,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.44%，未超过追高过滤线",
-        "成交额 10.5亿",
-        "量比 1.50",
-        "换手 8.73%",
-        "开盘后仍上涨 2.77%，承接较好",
-        "命中主题层：AI应用、办公软件、教育、内容、金融科技",
-        "行业：软件开发"
-      ]
-    },
-    {
-      "code": "002245",
-      "name": "蔚蓝锂芯",
-      "board": "沪深主板",
-      "price": 10.82,
-      "pct_change": 5.25,
-      "amount": 1628618703.99,
-      "turnover": 9.48,
-      "volume_ratio": 3.05,
-      "intraday_pct": 4.2389210019267765,
-      "industry": "电池",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 14.562743894709834,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.25%，未超过追高过滤线",
-        "成交额 16.3亿",
-        "量比 3.05",
-        "换手 9.48%",
-        "开盘后仍上涨 4.24%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：电池"
-      ]
-    },
-    {
-      "code": "688702",
-      "name": "盛科通信-U",
-      "board": "科创板",
-      "price": 214.77,
-      "pct_change": 4.0,
-      "amount": 1989829927.0,
-      "turnover": 4.5,
-      "volume_ratio": 1.28,
-      "intraday_pct": 5.279411764705877,
-      "industry": "半导体",
-      "theme_layers": [
-        "光子计算、硅光、CPO、光互连",
-        "通信设备、交换机、算力网络"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 13.352631916717046,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.00%，未超过追高过滤线",
-        "成交额 19.9亿",
-        "量比 1.28",
-        "换手 4.50%",
-        "开盘后仍上涨 5.28%，承接较好",
-        "命中主题层：光子计算、硅光、CPO、光互连 / 通信设备、交换机、算力网络",
-        "行业：半导体"
-      ]
-    },
-    {
-      "code": "603997",
-      "name": "继峰股份",
-      "board": "沪深主板",
-      "price": 11.92,
-      "pct_change": 5.58,
-      "amount": 1209876890.0,
-      "turnover": 7.89,
-      "volume_ratio": 2.23,
-      "intraday_pct": 3.025064822817636,
-      "industry": "汽车零部件",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.967010706260579,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.58%，未超过追高过滤线",
-        "成交额 12.1亿",
-        "量比 2.23",
-        "换手 7.89%",
-        "开盘后仍上涨 3.03%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：汽车零部件"
-      ]
-    },
-    {
-      "code": "300413",
-      "name": "芒果超媒",
-      "board": "创业板",
-      "price": 24.94,
-      "pct_change": 5.72,
-      "amount": 2128223408.05,
-      "turnover": 8.38,
-      "volume_ratio": 1.71,
-      "intraday_pct": 3.9599833263860074,
-      "industry": "数字媒体",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.80828792850434,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.72%，未超过追高过滤线",
-        "成交额 21.3亿",
-        "量比 1.71",
-        "换手 8.38%",
-        "开盘后仍上涨 3.96%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：数字媒体"
-      ]
-    },
-    {
-      "code": "300124",
-      "name": "汇川技术",
-      "board": "创业板",
-      "price": 60.22,
-      "pct_change": 3.99,
-      "amount": 2713911746.65,
-      "turnover": 1.88,
-      "volume_ratio": 1.89,
-      "intraday_pct": 4.150812867519882,
-      "industry": "自动化设备",
-      "theme_layers": [
-        "机器人、减速器、伺服、传感器"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.627191441572936,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 3.99%，未超过追高过滤线",
-        "成交额 27.1亿",
-        "量比 1.89",
-        "换手 1.88%",
-        "开盘后仍上涨 4.15%，承接较好",
-        "命中主题层：机器人、减速器、伺服、传感器",
-        "行业：自动化设备"
-      ]
-    },
-    {
-      "code": "688521",
-      "name": "芯原股份",
-      "board": "科创板",
-      "price": 84.88,
-      "pct_change": 5.44,
-      "amount": 1750598422.0,
-      "turnover": 3.95,
-      "volume_ratio": 1.59,
-      "intraday_pct": 5.231837341929091,
-      "industry": "半导体",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.476376170902014,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.44%，未超过追高过滤线",
-        "成交额 17.5亿",
-        "量比 1.59",
-        "换手 3.95%",
-        "开盘后仍上涨 5.23%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：半导体"
-      ]
-    },
-    {
-      "code": "300115",
-      "name": "长盈精密",
-      "board": "创业板",
-      "price": 29.06,
-      "pct_change": 5.14,
-      "amount": 2743046531.44,
-      "turnover": 7.03,
-      "volume_ratio": 1.16,
-      "intraday_pct": 5.672727272727274,
-      "industry": "消费电子",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.45896634957014,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.14%，未超过追高过滤线",
-        "成交额 27.4亿",
-        "量比 1.16",
-        "换手 7.03%",
-        "开盘后仍上涨 5.67%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：消费电子"
-      ]
-    },
-    {
-      "code": "002439",
-      "name": "启明星辰",
-      "board": "沪深主板",
-      "price": 15.83,
-      "pct_change": 4.97,
-      "amount": 1237453380.69,
-      "turnover": 10.78,
-      "volume_ratio": 1.32,
-      "intraday_pct": 3.8032786885245917,
+      "price": 164.01,
+      "pct_change": 4.96,
+      "amount": 2434667374.11,
+      "turnover": 5.13,
+      "volume_ratio": 1.21,
+      "intraday_pct": 3.8037974683544196,
       "industry": "软件开发",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 12.319986074926867,
+      "score": 12.349790765664226,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 4.97%，未超过追高过滤线",
-        "成交额 12.4亿",
-        "量比 1.32",
-        "换手 10.78%",
+        "涨幅 4.96%，未超过追高过滤线",
+        "成交额 24.3亿",
+        "量比 1.21",
+        "换手 5.13%",
         "开盘后仍上涨 3.80%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
         "行业：软件开发"
       ]
     },
     {
-      "code": "601360",
-      "name": "三六零",
+      "code": "603200",
+      "name": "上海洗霸",
       "board": "沪深主板",
-      "price": 9.07,
-      "pct_change": 5.71,
-      "amount": 2954537387.0,
-      "turnover": 4.69,
-      "volume_ratio": 1.47,
-      "intraday_pct": 4.013761467889898,
-      "industry": "软件开发",
+      "price": 46.32,
+      "pct_change": 4.96,
+      "amount": 962533921.0,
+      "turnover": 11.93,
+      "volume_ratio": 1.78,
+      "intraday_pct": 4.962610469068651,
+      "industry": "环境治理",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 12.319159632589777,
+      "score": 12.098832087152836,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 5.71%，未超过追高过滤线",
-        "成交额 29.5亿",
-        "量比 1.47",
-        "换手 4.69%",
-        "开盘后仍上涨 4.01%，承接较好",
+        "涨幅 4.96%，未超过追高过滤线",
+        "成交额 9.6亿",
+        "量比 1.78",
+        "换手 11.93%",
+        "开盘后仍上涨 4.96%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：软件开发"
+        "行业：环境治理"
       ]
     },
     {
-      "code": "603119",
-      "name": "浙江荣泰",
-      "board": "沪深主板",
-      "price": 73.25,
-      "pct_change": 4.94,
-      "amount": 2520383527.0,
-      "turnover": 7.29,
-      "volume_ratio": 1.23,
-      "intraday_pct": 5.395683453237421,
-      "industry": "汽车零部件",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.254433264885401,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.94%，未超过追高过滤线",
-        "成交额 25.2亿",
-        "量比 1.23",
-        "换手 7.29%",
-        "开盘后仍上涨 5.40%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：汽车零部件"
-      ]
-    },
-    {
-      "code": "688126",
-      "name": "沪硅产业",
-      "board": "科创板",
-      "price": 25.75,
-      "pct_change": 4.46,
-      "amount": 1332954756.0,
-      "turnover": 1.82,
-      "volume_ratio": 1.2,
-      "intraday_pct": 3.621730382293764,
-      "industry": "半导体",
+      "code": "300188",
+      "name": "国投智能",
+      "board": "创业板",
+      "price": 11.8,
+      "pct_change": 4.61,
+      "amount": 472853173.0,
+      "turnover": 4.6989,
+      "volume_ratio": null,
+      "intraday_pct": 5.0756901157613665,
+      "industry": "",
       "theme_layers": [
-        "半导体设备、材料、封测"
+        "AI应用、办公软件、教育、内容、金融科技"
       ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.19917442767545,
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 11.58628761528122,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 4.46%，未超过追高过滤线",
-        "成交额 13.3亿",
-        "量比 1.20",
-        "换手 1.82%",
-        "开盘后仍上涨 3.62%，承接较好",
-        "命中主题层：半导体设备、材料、封测",
-        "行业：半导体"
+        "涨幅 4.61%，未超过追高过滤线",
+        "成交额 4.7亿",
+        "换手 4.70%",
+        "开盘后仍上涨 5.08%，承接较好",
+        "命中主题层：AI应用、办公软件、教育、内容、金融科技",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
       ]
     },
     {
-      "code": "603809",
-      "name": "豪能股份",
-      "board": "沪深主板",
-      "price": 10.93,
-      "pct_change": 4.69,
-      "amount": 882925351.0,
-      "turnover": 8.74,
-      "volume_ratio": 1.49,
-      "intraday_pct": 2.9190207156308823,
-      "industry": "汽车零部件",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 12.099503145776765,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.69%，未超过追高过滤线",
-        "成交额 8.8亿",
-        "量比 1.49",
-        "换手 8.74%",
-        "开盘后仍上涨 2.92%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：汽车零部件"
-      ]
-    },
-    {
-      "code": "301047",
-      "name": "义翘神州",
-      "board": "创业板",
-      "price": 108.71,
-      "pct_change": 4.86,
-      "amount": 1390391611.29,
-      "turnover": 10.83,
-      "volume_ratio": 1.48,
-      "intraday_pct": 5.543689320388334,
-      "industry": "生物制品",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 11.99827427772953,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.86%，未超过追高过滤线",
-        "成交额 13.9亿",
-        "量比 1.48",
-        "换手 10.83%",
-        "开盘后仍上涨 5.54%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：生物制品"
-      ]
-    },
-    {
-      "code": "603127",
-      "name": "昭衍新药",
-      "board": "沪深主板",
-      "price": 40.5,
-      "pct_change": 5.03,
-      "amount": 1155664586.0,
-      "turnover": 4.61,
-      "volume_ratio": 1.39,
-      "intraday_pct": 3.872787894331875,
-      "industry": "医疗服务",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 11.889221701347488,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.03%，未超过追高过滤线",
-        "成交额 11.6亿",
-        "量比 1.39",
-        "换手 4.61%",
-        "开盘后仍上涨 3.87%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：医疗服务"
-      ]
-    },
-    {
-      "code": "300382",
-      "name": "斯莱克",
-      "board": "创业板",
-      "price": 12.1,
-      "pct_change": 5.86,
-      "amount": 877881791.39,
-      "turnover": 11.27,
-      "volume_ratio": 1.51,
-      "intraday_pct": 5.125977410947002,
-      "industry": "专用设备",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 11.608837086748792,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.86%，未超过追高过滤线",
-        "成交额 8.8亿",
-        "量比 1.51",
-        "换手 11.27%",
-        "开盘后仍上涨 5.13%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：专用设备"
-      ]
-    },
-    {
-      "code": "600580",
-      "name": "卧龙电驱",
-      "board": "沪深主板",
-      "price": 24.04,
-      "pct_change": 5.07,
-      "amount": 1246448313.0,
-      "turnover": 3.35,
-      "volume_ratio": 1.52,
-      "intraday_pct": 4.840819886611425,
-      "industry": "电机Ⅱ",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 11.58526113569258,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.07%，未超过追高过滤线",
-        "成交额 12.5亿",
-        "量比 1.52",
-        "换手 3.35%",
-        "开盘后仍上涨 4.84%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：电机Ⅱ"
-      ]
-    },
-    {
-      "code": "601689",
-      "name": "拓普集团",
-      "board": "沪深主板",
-      "price": 53.55,
+      "code": "688385",
+      "name": "复旦微电",
+      "board": "科创板",
+      "price": 50.57,
       "pct_change": 5.62,
-      "amount": 2970311273.0,
-      "turnover": 3.19,
-      "volume_ratio": 1.39,
-      "intraday_pct": 5.082417582417564,
-      "industry": "汽车零部件",
+      "amount": 965759412.0,
+      "turnover": 3.58,
+      "volume_ratio": 2.07,
+      "intraday_pct": 5.200748907842723,
+      "industry": "半导体",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 11.463232132087697,
+      "score": 11.179468057411237,
       "action": "候选，等回踩/二次确认",
       "reasons": [
         "涨幅 5.62%，未超过追高过滤线",
-        "成交额 29.7亿",
-        "量比 1.39",
-        "换手 3.19%",
-        "开盘后仍上涨 5.08%，承接较好",
+        "成交额 9.7亿",
+        "量比 2.07",
+        "换手 3.58%",
+        "开盘后仍上涨 5.20%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：汽车零部件"
-      ]
-    },
-    {
-      "code": "300418",
-      "name": "昆仑万维",
-      "board": "创业板",
-      "price": 35.4,
-      "pct_change": 2.28,
-      "amount": 1725808295.42,
-      "turnover": 4.15,
-      "volume_ratio": 1.06,
-      "intraday_pct": 0.28328611898016387,
-      "industry": "数字媒体",
-      "theme_layers": [
-        "AI应用、办公软件、教育、内容、金融科技"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 11.089942486610923,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.28%，未超过追高过滤线",
-        "成交额 17.3亿",
-        "量比 1.06",
-        "换手 4.15%",
-        "开盘后变化 0.28%，等待9:40确认",
-        "命中主题层：AI应用、办公软件、教育、内容、金融科技",
-        "行业：数字媒体"
-      ]
-    },
-    {
-      "code": "600699",
-      "name": "均胜电子",
-      "board": "沪深主板",
-      "price": 20.72,
-      "pct_change": 4.91,
-      "amount": 1137779443.0,
-      "turnover": 3.96,
-      "volume_ratio": 1.18,
-      "intraday_pct": 4.646464646464632,
-      "industry": "汽车零部件",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 11.079381988429267,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.91%，未超过追高过滤线",
-        "成交额 11.4亿",
-        "量比 1.18",
-        "换手 3.96%",
-        "开盘后仍上涨 4.65%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：汽车零部件"
-      ]
-    },
-    {
-      "code": "300378",
-      "name": "鼎捷数智",
-      "board": "创业板",
-      "price": 38.6,
-      "pct_change": 4.07,
-      "amount": 956763495.49,
-      "turnover": 9.19,
-      "volume_ratio": 1.09,
-      "intraday_pct": 3.5963499731615833,
-      "industry": "软件开发",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 10.518947020543811,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.07%，未超过追高过滤线",
-        "成交额 9.6亿",
-        "量比 1.09",
-        "换手 9.19%",
-        "开盘后仍上涨 3.60%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：软件开发"
-      ]
-    },
-    {
-      "code": "002139",
-      "name": "拓邦股份",
-      "board": "沪深主板",
-      "price": 12.44,
-      "pct_change": 3.24,
-      "amount": 1895104266.48,
-      "turnover": 14.14,
-      "volume_ratio": 1.59,
-      "intraday_pct": 0.6472491909385036,
-      "industry": "消费电子",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 10.262311861852679,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 3.24%，未超过追高过滤线",
-        "成交额 19.0亿",
-        "量比 1.59",
-        "换手 14.14%",
-        "开盘后仍上涨 0.65%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：消费电子"
-      ]
-    },
-    {
-      "code": "002078",
-      "name": "太阳纸业",
-      "board": "沪深主板",
-      "price": 14.76,
-      "pct_change": 3.14,
-      "amount": 879626936.94,
-      "turnover": 2.13,
-      "volume_ratio": 3.41,
-      "intraday_pct": 0.27173913043476716,
-      "industry": "造纸",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.932148752796822,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 3.14%，未超过追高过滤线",
-        "成交额 8.8亿",
-        "量比 3.41",
-        "换手 2.13%",
-        "开盘后变化 0.27%，等待9:40确认",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：造纸"
-      ]
-    },
-    {
-      "code": "600588",
-      "name": "用友网络",
-      "board": "沪深主板",
-      "price": 9.78,
-      "pct_change": 3.82,
-      "amount": 1283080362.0,
-      "turnover": 3.9,
-      "volume_ratio": 1.0,
-      "intraday_pct": 4.487179487179493,
-      "industry": "软件开发",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.585507715992534,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 3.82%，未超过追高过滤线",
-        "成交额 12.8亿",
-        "量比 1.00",
-        "换手 3.90%",
-        "开盘后仍上涨 4.49%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：软件开发"
-      ]
-    },
-    {
-      "code": "688120",
-      "name": "华海清科",
-      "board": "科创板",
-      "price": 212.0,
-      "pct_change": 2.38,
-      "amount": 1955625146.0,
-      "turnover": 1.91,
-      "volume_ratio": 1.01,
-      "intraday_pct": 2.3808373979813613,
-      "industry": "半导体",
-      "theme_layers": [
-        "长鑫存储、国产DRAM、HBM产业链",
-        "半导体设备、材料、封测",
-        "晶圆制造、先进制程、国产制造验证"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.535071225826293,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.38%，未超过追高过滤线",
-        "成交额 19.6亿",
-        "量比 1.01",
-        "换手 1.91%",
-        "开盘后仍上涨 2.38%，承接较好",
-        "命中主题层：长鑫存储、国产DRAM、HBM产业链 / 半导体设备、材料、封测",
         "行业：半导体"
       ]
     },
     {
-      "code": "002230",
-      "name": "科大讯飞",
-      "board": "沪深主板",
-      "price": 36.67,
-      "pct_change": 2.03,
-      "amount": 1334853189.8,
-      "turnover": 1.6,
-      "volume_ratio": 1.05,
-      "intraday_pct": 0.46575342465753344,
-      "industry": "软件开发",
-      "theme_layers": [
-        "端侧AI芯片、AI眼镜、终端入口",
-        "AI应用、办公软件、教育、内容、金融科技"
-      ],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.400127997797469,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.03%，未超过追高过滤线",
-        "成交额 13.3亿",
-        "量比 1.05",
-        "换手 1.60%",
-        "开盘后仍上涨 0.47%，承接较好",
-        "命中主题层：端侧AI芯片、AI眼镜、终端入口 / AI应用、办公软件、教育、内容、金融科技",
-        "行业：软件开发"
-      ]
-    },
-    {
-      "code": "002008",
-      "name": "大族激光",
-      "board": "沪深主板",
-      "price": 46.32,
-      "pct_change": 2.59,
-      "amount": 2196659431.97,
-      "turnover": 4.92,
-      "volume_ratio": 1.26,
-      "intraday_pct": 1.6012283395481441,
-      "industry": "自动化设备",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.379337197705071,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.59%，未超过追高过滤线",
-        "成交额 22.0亿",
-        "量比 1.26",
-        "换手 4.92%",
-        "开盘后仍上涨 1.60%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：自动化设备"
-      ]
-    },
-    {
-      "code": "688585",
-      "name": "上纬新材",
-      "board": "科创板",
-      "price": 173.84,
-      "pct_change": 5.52,
-      "amount": 1676600012.0,
-      "turnover": 2.4,
-      "volume_ratio": 1.23,
-      "intraday_pct": 5.026582890285147,
-      "industry": "塑料",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.34980885398965,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 5.52%，未超过追高过滤线",
-        "成交额 16.8亿",
-        "量比 1.23",
-        "换手 2.40%",
-        "开盘后仍上涨 5.03%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：塑料"
-      ]
-    },
-    {
-      "code": "300274",
-      "name": "阳光电源",
+      "code": "300207",
+      "name": "欣旺达",
       "board": "创业板",
-      "price": 66.39,
-      "pct_change": 1.83,
-      "amount": 3947380987.63,
-      "turnover": 3.69,
-      "volume_ratio": 1.72,
-      "intraday_pct": 0.6366530241018742,
-      "industry": "光伏设备",
+      "price": 15.95,
+      "pct_change": 3.71,
+      "amount": 1165636686.73,
+      "turnover": 4.28,
+      "volume_ratio": 2.61,
+      "intraday_pct": 3.3700583279326013,
+      "industry": "电池",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 9.334510728091715,
+      "score": 11.16716542723984,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 1.83%，未超过追高过滤线",
-        "成交额 39.5亿",
-        "量比 1.72",
-        "换手 3.69%",
+        "涨幅 3.71%，未超过追高过滤线",
+        "成交额 11.7亿",
+        "量比 2.61",
+        "换手 4.28%",
+        "开盘后仍上涨 3.37%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：电池"
+      ]
+    },
+    {
+      "code": "600111",
+      "name": "北方稀土",
+      "board": "沪深主板",
+      "price": 36.01,
+      "pct_change": 3.69,
+      "amount": 3942478633.0,
+      "turnover": 2.98,
+      "volume_ratio": 1.81,
+      "intraday_pct": 0.6428172163219559,
+      "industry": "小金属",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 11.076538696534364,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.69%，未超过追高过滤线",
+        "成交额 39.4亿",
+        "量比 1.81",
+        "换手 2.98%",
         "开盘后仍上涨 0.64%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：光伏设备"
+        "行业：小金属"
       ]
     },
     {
-      "code": "688507",
-      "name": "索辰科技",
-      "board": "科创板",
-      "price": 159.8,
-      "pct_change": 2.93,
-      "amount": 977796986.0,
-      "turnover": 6.84,
-      "volume_ratio": 1.09,
-      "intraday_pct": 1.744556220552651,
-      "industry": "软件开发",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 9.278841993961915,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.93%，未超过追高过滤线",
-        "成交额 9.8亿",
-        "量比 1.09",
-        "换手 6.84%",
-        "开盘后仍上涨 1.74%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：软件开发"
-      ]
-    },
-    {
-      "code": "300307",
-      "name": "慈星股份",
+      "code": "300456",
+      "name": "赛微电子",
       "board": "创业板",
-      "price": 9.35,
-      "pct_change": 3.89,
-      "amount": 901992510.41,
-      "turnover": 12.38,
-      "volume_ratio": 1.38,
-      "intraday_pct": 3.658536585365857,
-      "industry": "专用设备",
+      "price": 27.88,
+      "pct_change": 5.69,
+      "amount": 2306528972.78,
+      "turnover": 13.59,
+      "volume_ratio": 1.73,
+      "intraday_pct": 5.566073457023846,
+      "industry": "半导体",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 9.24729475177518,
+      "score": 11.029406835303257,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 3.89%，未超过追高过滤线",
-        "成交额 9.0亿",
-        "量比 1.38",
-        "换手 12.38%",
-        "开盘后仍上涨 3.66%，承接较好",
+        "涨幅 5.69%，未超过追高过滤线",
+        "成交额 23.1亿",
+        "量比 1.73",
+        "换手 13.59%",
+        "开盘后仍上涨 5.57%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：专用设备"
+        "行业：半导体"
       ]
     },
     {
-      "code": "300829",
-      "name": "金丹科技",
-      "board": "创业板",
-      "price": 38.75,
-      "pct_change": 4.87,
-      "amount": 971139341.6,
-      "turnover": 15.51,
-      "volume_ratio": 1.18,
-      "intraday_pct": 6.7493112947658584,
-      "industry": "化学制品",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 8.998563096162718,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.87%，未超过追高过滤线",
-        "成交额 9.7亿",
-        "量比 1.18",
-        "换手 15.51%",
-        "开盘后仍上涨 6.75%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：化学制品"
-      ]
-    },
-    {
-      "code": "688111",
-      "name": "金山办公",
+      "code": "688629",
+      "name": "华丰科技",
       "board": "科创板",
-      "price": 217.59,
-      "pct_change": 2.9,
-      "amount": 938746538.0,
-      "turnover": 0.93,
-      "volume_ratio": 1.08,
-      "intraday_pct": 2.6367924528301945,
-      "industry": "软件开发",
+      "price": 108.76,
+      "pct_change": 1.41,
+      "amount": 2731555244.0,
+      "turnover": 5.24,
+      "volume_ratio": 1.29,
+      "intraday_pct": 1.2662942271880917,
+      "industry": "军工电子Ⅱ",
       "theme_layers": [
-        "AI应用、办公软件、教育、内容、金融科技"
+        "华为昇腾/国产GPU算力"
       ],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 8.948640205868035,
+      "score": 10.69676403249259,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 2.90%，未超过追高过滤线",
-        "成交额 9.4亿",
-        "量比 1.08",
-        "换手 0.93%",
-        "开盘后仍上涨 2.64%，承接较好",
-        "命中主题层：AI应用、办公软件、教育、内容、金融科技",
+        "涨幅 1.41%，未超过追高过滤线",
+        "成交额 27.3亿",
+        "量比 1.29",
+        "换手 5.24%",
+        "开盘后仍上涨 1.27%，承接较好",
+        "命中主题层：华为昇腾/国产GPU算力",
+        "行业：军工电子Ⅱ"
+      ]
+    },
+    {
+      "code": "688561",
+      "name": "奇安信",
+      "board": "科创板",
+      "price": 31.29,
+      "pct_change": 4.965,
+      "amount": 828207641.0,
+      "turnover": 3.90675,
+      "volume_ratio": null,
+      "intraday_pct": 2.2549019607843057,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 10.640337930031645,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.96%，未超过追高过滤线",
+        "成交额 8.3亿",
+        "换手 3.91%",
+        "开盘后仍上涨 2.25%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "603383",
+      "name": "顶点软件",
+      "board": "沪深主板",
+      "price": 29.94,
+      "pct_change": 5.126,
+      "amount": 392590126.0,
+      "turnover": 6.43038,
+      "volume_ratio": null,
+      "intraday_pct": 2.358974358974364,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 10.585096419154763,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.13%，未超过追高过滤线",
+        "成交额 3.9亿",
+        "换手 6.43%",
+        "开盘后仍上涨 2.36%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688308",
+      "name": "欧科亿",
+      "board": "科创板",
+      "price": 45.46,
+      "pct_change": 5.256,
+      "amount": 811372133.0,
+      "turnover": 11.11084,
+      "volume_ratio": null,
+      "intraday_pct": 7.674088109900534,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 10.525640175106941,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.26%，未超过追高过滤线",
+        "成交额 8.1亿",
+        "换手 11.11%",
+        "开盘后仍上涨 7.67%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688023",
+      "name": "安恒信息",
+      "board": "科创板",
+      "price": 59.37,
+      "pct_change": 5.08,
+      "amount": 878656933.0,
+      "turnover": 14.82,
+      "volume_ratio": 1.27,
+      "intraday_pct": 6.0178571428571415,
+      "industry": "软件开发",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 10.453638680323124,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.08%，未超过追高过滤线",
+        "成交额 8.8亿",
+        "量比 1.27",
+        "换手 14.82%",
+        "开盘后仍上涨 6.02%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
         "行业：软件开发"
       ]
     },
     {
-      "code": "002131",
-      "name": "利欧股份",
-      "board": "沪深主板",
-      "price": 4.47,
-      "pct_change": 1.82,
-      "amount": 2857656920.31,
-      "turnover": 10.85,
-      "volume_ratio": 1.41,
-      "intraday_pct": 1.8223234624145768,
-      "industry": "广告营销",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 8.906020175599956,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 1.82%，未超过追高过滤线",
-        "成交额 28.6亿",
-        "量比 1.41",
-        "换手 10.85%",
-        "开盘后仍上涨 1.82%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：广告营销"
-      ]
-    },
-    {
-      "code": "688777",
-      "name": "中控技术",
-      "board": "科创板",
-      "price": 62.46,
-      "pct_change": 4.4,
-      "amount": 1065140849.0,
-      "turnover": 2.17,
-      "volume_ratio": 1.12,
-      "intraday_pct": 4.0999999999999925,
-      "industry": "自动化设备",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 8.893969437931743,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 4.40%，未超过追高过滤线",
-        "成交额 10.7亿",
-        "量比 1.12",
-        "换手 2.17%",
-        "开盘后仍上涨 4.10%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：自动化设备"
-      ]
-    },
-    {
-      "code": "300748",
-      "name": "金力永磁",
+      "code": "300768",
+      "name": "迪普科技",
       "board": "创业板",
-      "price": 26.47,
-      "pct_change": 2.64,
-      "amount": 1275167964.61,
-      "turnover": 4.34,
-      "volume_ratio": 1.32,
-      "intraday_pct": 4.335829720141882,
+      "price": 18.72,
+      "pct_change": 5.109,
+      "amount": 707439366.0,
+      "turnover": 8.93803,
+      "volume_ratio": null,
+      "intraday_pct": 5.346088913899827,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 10.230178445593861,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.11%，未超过追高过滤线",
+        "成交额 7.1亿",
+        "换手 8.94%",
+        "开盘后仍上涨 5.35%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "002580",
+      "name": "圣阳股份",
+      "board": "沪深主板",
+      "price": 15.82,
+      "pct_change": 5.68,
+      "amount": 1227337067.86,
+      "turnover": 17.2,
+      "volume_ratio": 2.46,
+      "intraday_pct": 5.961152042866713,
+      "industry": "电池",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 9.953927701832882,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.68%，未超过追高过滤线",
+        "成交额 12.3亿",
+        "量比 2.46",
+        "换手 17.20%",
+        "开盘后仍上涨 5.96%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：电池"
+      ]
+    },
+    {
+      "code": "600366",
+      "name": "宁波韵升",
+      "board": "沪深主板",
+      "price": 10.55,
+      "pct_change": 2.93,
+      "amount": 926894582.0,
+      "turnover": 7.99,
+      "volume_ratio": 2.04,
+      "intraday_pct": 3.431372549019618,
       "industry": "金属新材料",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 8.550134787263636,
+      "score": 9.888560687147526,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 2.64%，未超过追高过滤线",
-        "成交额 12.8亿",
-        "量比 1.32",
-        "换手 4.34%",
-        "开盘后仍上涨 4.34%，承接较好",
+        "涨幅 2.93%，未超过追高过滤线",
+        "成交额 9.3亿",
+        "量比 2.04",
+        "换手 7.99%",
+        "开盘后仍上涨 3.43%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
         "行业：金属新材料"
       ]
     },
     {
-      "code": "002600",
-      "name": "领益智造",
-      "board": "沪深主板",
-      "price": 11.64,
-      "pct_change": 3.56,
-      "amount": 1408498531.85,
-      "turnover": 1.66,
-      "volume_ratio": 1.27,
-      "intraday_pct": 2.8268551236749095,
-      "industry": "消费电子",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 8.373210306166188,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 3.56%，未超过追高过滤线",
-        "成交额 14.1亿",
-        "量比 1.27",
-        "换手 1.66%",
-        "开盘后仍上涨 2.83%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：消费电子"
-      ]
-    },
-    {
-      "code": "000426",
-      "name": "兴业银锡",
-      "board": "沪深主板",
-      "price": 21.36,
-      "pct_change": 2.69,
-      "amount": 1028576742.24,
-      "turnover": 2.73,
-      "volume_ratio": 1.23,
-      "intraday_pct": 0.3759398496240518,
-      "industry": "贵金属",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 7.215050323087845,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.69%，未超过追高过滤线",
-        "成交额 10.3亿",
-        "量比 1.23",
-        "换手 2.73%",
-        "开盘后变化 0.38%，等待9:40确认",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：贵金属"
-      ]
-    },
-    {
-      "code": "688137",
-      "name": "近岸蛋白",
-      "board": "科创板",
-      "price": 123.7,
-      "pct_change": 1.26,
-      "amount": 986096569.0,
-      "turnover": 11.3,
-      "volume_ratio": 1.0,
-      "intraday_pct": 3.083333333333327,
-      "industry": "生物制品",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 6.899838895460885,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 1.26%，未超过追高过滤线",
-        "成交额 9.9亿",
-        "量比 1.00",
-        "换手 11.30%",
-        "开盘后仍上涨 3.08%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：生物制品"
-      ]
-    },
-    {
-      "code": "000408",
-      "name": "藏格矿业",
-      "board": "沪深主板",
-      "price": 64.64,
-      "pct_change": 2.51,
-      "amount": 944112420.37,
-      "turnover": 0.94,
-      "volume_ratio": 2.05,
-      "intraday_pct": 0.21705426356588564,
-      "industry": "农化制品",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 6.8664632166356165,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.51%，未超过追高过滤线",
-        "成交额 9.4亿",
-        "量比 2.05",
-        "换手 0.94%",
-        "开盘后变化 0.22%，等待9:40确认",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：农化制品"
-      ]
-    },
-    {
-      "code": "600664",
-      "name": "哈药股份",
-      "board": "沪深主板",
-      "price": 4.86,
-      "pct_change": 1.25,
-      "amount": 936581887.0,
-      "turnover": 7.76,
-      "volume_ratio": 1.04,
-      "intraday_pct": 1.8867924528302105,
-      "industry": "化学制药",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 6.847091509001847,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 1.25%，未超过追高过滤线",
-        "成交额 9.4亿",
-        "量比 1.04",
-        "换手 7.76%",
-        "开盘后仍上涨 1.89%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：化学制药"
-      ]
-    },
-    {
-      "code": "600547",
-      "name": "山东黄金",
-      "board": "沪深主板",
-      "price": 24.47,
-      "pct_change": 2.64,
-      "amount": 1155736759.0,
-      "turnover": 1.32,
-      "volume_ratio": 1.02,
-      "intraday_pct": 2.043369474562118,
-      "industry": "贵金属",
-      "theme_layers": [],
-      "data_source": "eastmoney",
-      "data_quality": "full",
-      "score": 6.746617181920007,
-      "action": "候选，等回踩/二次确认",
-      "reasons": [
-        "涨幅 2.64%，未超过追高过滤线",
-        "成交额 11.6亿",
-        "量比 1.02",
-        "换手 1.32%",
-        "开盘后仍上涨 2.04%，承接较好",
-        "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：贵金属"
-      ]
-    },
-    {
-      "code": "300300",
-      "name": "海峡创新",
+      "code": "300073",
+      "name": "当升科技",
       "board": "创业板",
-      "price": 9.39,
-      "pct_change": 2.29,
-      "amount": 1008719376.97,
-      "turnover": 16.01,
+      "price": 33.62,
+      "pct_change": 4.964,
+      "amount": 757688040.0,
+      "turnover": 4.50457,
+      "volume_ratio": null,
+      "intraday_pct": 4.669987546699872,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 9.703860994085792,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.96%，未超过追高过滤线",
+        "成交额 7.6亿",
+        "换手 4.50%",
+        "开盘后仍上涨 4.67%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688030",
+      "name": "山石网科",
+      "board": "科创板",
+      "price": 21.59,
+      "pct_change": 4.249,
+      "amount": 404317938.0,
+      "turnover": 10.63305,
+      "volume_ratio": null,
+      "intraday_pct": 1.8396226415094308,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 9.658648723413133,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.25%，未超过追高过滤线",
+        "成交额 4.0亿",
+        "换手 10.63%",
+        "开盘后仍上涨 1.84%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688981",
+      "name": "中芯国际",
+      "board": "科创板",
+      "price": 115.5,
+      "pct_change": 1.76,
+      "amount": 3960780633.0,
+      "turnover": 1.73,
+      "volume_ratio": 1.09,
+      "intraday_pct": 3.115793232747066,
+      "industry": "半导体",
+      "theme_layers": [
+        "国产CPU、信创服务器、计算底座",
+        "晶圆制造、先进制程、国产制造验证"
+      ],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 9.457061579524154,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 1.76%，未超过追高过滤线",
+        "成交额 39.6亿",
+        "量比 1.09",
+        "换手 1.73%",
+        "开盘后仍上涨 3.12%，承接较好",
+        "命中主题层：国产CPU、信创服务器、计算底座 / 晶圆制造、先进制程、国产制造验证",
+        "行业：半导体"
+      ]
+    },
+    {
+      "code": "000088",
+      "name": "盐 田 港",
+      "board": "沪深主板",
+      "price": 5.23,
+      "pct_change": 5.02,
+      "amount": 598452359.0,
+      "turnover": 3.68539,
+      "volume_ratio": null,
+      "intraday_pct": 5.656565656565671,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 9.330867666470876,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.02%，未超过追高过滤线",
+        "成交额 6.0亿",
+        "换手 3.69%",
+        "开盘后仍上涨 5.66%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "300369",
+      "name": "绿盟科技",
+      "board": "创业板",
+      "price": 15.78,
+      "pct_change": 4.57,
+      "amount": 2143216515.77,
+      "turnover": 16.55,
       "volume_ratio": 1.12,
-      "intraday_pct": 2.0652173913043637,
-      "industry": "IT服务Ⅱ",
+      "intraday_pct": 4.503311258278142,
+      "industry": "软件开发",
       "theme_layers": [],
       "data_source": "eastmoney",
       "data_quality": "full",
-      "score": 5.962686696453942,
+      "score": 9.292639715571836,
       "action": "候选，等回踩/二次确认",
       "reasons": [
-        "涨幅 2.29%，未超过追高过滤线",
-        "成交额 10.1亿",
+        "涨幅 4.57%，未超过追高过滤线",
+        "成交额 21.4亿",
         "量比 1.12",
-        "换手 16.01%",
-        "开盘后仍上涨 2.07%，承接较好",
+        "换手 16.55%",
+        "开盘后仍上涨 4.50%，承接较好",
         "未命中当前AI/数字基建主线，降级为全市场异动",
-        "行业：IT服务Ⅱ"
+        "行业：软件开发"
+      ]
+    },
+    {
+      "code": "002389",
+      "name": "航天彩虹",
+      "board": "沪深主板",
+      "price": 17.34,
+      "pct_change": 3.646,
+      "amount": 460902012.0,
+      "turnover": 2.69933,
+      "volume_ratio": null,
+      "intraday_pct": 2.7251184834123254,
+      "industry": "",
+      "theme_layers": [
+        "低空经济、无人机、eVTOL、空管"
+      ],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 9.265953886675645,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.65%，未超过追高过滤线",
+        "成交额 4.6亿",
+        "换手 2.70%",
+        "开盘后仍上涨 2.73%，承接较好",
+        "命中主题层：低空经济、无人机、eVTOL、空管",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "600259",
+      "name": "中稀有色",
+      "board": "沪深主板",
+      "price": 55.37,
+      "pct_change": 2.5,
+      "amount": 1204148941.0,
+      "turnover": 6.26,
+      "volume_ratio": 1.45,
+      "intraday_pct": -1.1250000000000093,
+      "industry": "小金属",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 9.150360416125789,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 2.50%，未超过追高过滤线",
+        "成交额 12.0亿",
+        "量比 1.45",
+        "换手 6.26%",
+        "开盘后变化 -1.13%，等待9:40确认",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：小金属"
+      ]
+    },
+    {
+      "code": "300346",
+      "name": "南大光电",
+      "board": "创业板",
+      "price": 44.8,
+      "pct_change": 1.82,
+      "amount": 2137593047.53,
+      "turnover": 7.04,
+      "volume_ratio": 1.65,
+      "intraday_pct": 1.1286681715575675,
+      "industry": "电子化学品Ⅱ",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 9.022577329258045,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 1.82%，未超过追高过滤线",
+        "成交额 21.4亿",
+        "量比 1.65",
+        "换手 7.04%",
+        "开盘后仍上涨 1.13%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：电子化学品Ⅱ"
+      ]
+    },
+    {
+      "code": "300127",
+      "name": "银河磁体",
+      "board": "创业板",
+      "price": 22.79,
+      "pct_change": 3.874,
+      "amount": 351051540.0,
+      "turnover": 6.54206,
+      "volume_ratio": null,
+      "intraday_pct": 1.5144766146993227,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.850659333917445,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.87%，未超过追高过滤线",
+        "成交额 3.5亿",
+        "换手 6.54%",
+        "开盘后仍上涨 1.51%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "601985",
+      "name": "中国核电",
+      "board": "沪深主板",
+      "price": 9.73,
+      "pct_change": 2.42,
+      "amount": 1243247260.0,
+      "turnover": 0.68,
+      "volume_ratio": 1.36,
+      "intraday_pct": 2.421052631578946,
+      "industry": "电力",
+      "theme_layers": [
+        "绿电运营、算电协同、电力运营商"
+      ],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 8.755115021522274,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 2.42%，未超过追高过滤线",
+        "成交额 12.4亿",
+        "量比 1.36",
+        "换手 0.68%",
+        "开盘后仍上涨 2.42%，承接较好",
+        "命中主题层：绿电运营、算电协同、电力运营商",
+        "行业：电力"
+      ]
+    },
+    {
+      "code": "600980",
+      "name": "北矿科技",
+      "board": "沪深主板",
+      "price": 18.96,
+      "pct_change": 4.233,
+      "amount": 302924251.0,
+      "turnover": 8.38183,
+      "volume_ratio": null,
+      "intraday_pct": 3.60655737704918,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.684159234466033,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.23%，未超过追高过滤线",
+        "成交额 3.0亿",
+        "换手 8.38%",
+        "开盘后仍上涨 3.61%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "002733",
+      "name": "雄韬股份",
+      "board": "沪深主板",
+      "price": 14.49,
+      "pct_change": 4.17,
+      "amount": 368006887.0,
+      "turnover": 6.88603,
+      "volume_ratio": null,
+      "intraday_pct": 3.796561604584525,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.512397844746816,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.17%，未超过追高过滤线",
+        "成交额 3.7亿",
+        "换手 6.89%",
+        "开盘后仍上涨 3.80%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "000980",
+      "name": "众泰汽车",
+      "board": "沪深主板",
+      "price": 1.28,
+      "pct_change": 5.785,
+      "amount": 318177886.0,
+      "turnover": 5.1417,
+      "volume_ratio": null,
+      "intraday_pct": 10.344827586206918,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.41859498404719,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.79%，未超过追高过滤线",
+        "成交额 3.2亿",
+        "换手 5.14%",
+        "开盘后仍上涨 10.34%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "600570",
+      "name": "恒生电子",
+      "board": "沪深主板",
+      "price": 25.24,
+      "pct_change": 3.44,
+      "amount": 1382042214.0,
+      "turnover": 2.87,
+      "volume_ratio": 1.56,
+      "intraday_pct": 3.5274815422477346,
+      "industry": "软件开发",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 8.399542617230143,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.44%，未超过追高过滤线",
+        "成交额 13.8亿",
+        "量比 1.56",
+        "换手 2.87%",
+        "开盘后仍上涨 3.53%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：软件开发"
+      ]
+    },
+    {
+      "code": "003010",
+      "name": "若羽臣",
+      "board": "沪深主板",
+      "price": 27.14,
+      "pct_change": 4.344,
+      "amount": 357420748.0,
+      "turnover": 5.85578,
+      "volume_ratio": null,
+      "intraday_pct": 4.424778761061954,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.397526518725217,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.34%，未超过追高过滤线",
+        "成交额 3.6亿",
+        "换手 5.86%",
+        "开盘后仍上涨 4.42%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688692",
+      "name": "达梦数据",
+      "board": "科创板",
+      "price": 196.74,
+      "pct_change": 4.189,
+      "amount": 588532987.0,
+      "turnover": 3.98057,
+      "volume_ratio": null,
+      "intraday_pct": 4.194470924690186,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.363427119730469,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.19%，未超过追高过滤线",
+        "成交额 5.9亿",
+        "换手 3.98%",
+        "开盘后仍上涨 4.19%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "600619",
+      "name": "海立股份",
+      "board": "沪深主板",
+      "price": 14.37,
+      "pct_change": 3.011,
+      "amount": 795122266.0,
+      "turnover": 6.95366,
+      "volume_ratio": null,
+      "intraday_pct": 1.3399153737658542,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.316615038446953,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.01%，未超过追高过滤线",
+        "成交额 8.0亿",
+        "换手 6.95%",
+        "开盘后仍上涨 1.34%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688155",
+      "name": "先惠技术",
+      "board": "科创板",
+      "price": 52.49,
+      "pct_change": 4.479,
+      "amount": 321385127.0,
+      "turnover": 4.82572,
+      "volume_ratio": null,
+      "intraday_pct": 4.812300319488827,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.312709549389265,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.48%，未超过追高过滤线",
+        "成交额 3.2亿",
+        "换手 4.83%",
+        "开盘后仍上涨 4.81%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "300490",
+      "name": "华自科技",
+      "board": "创业板",
+      "price": 8.93,
+      "pct_change": 6.057,
+      "amount": 420789746.0,
+      "turnover": 12.36613,
+      "volume_ratio": null,
+      "intraday_pct": 6.057007125890723,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.216530296369898,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 6.06%，未超过追高过滤线",
+        "成交额 4.2亿",
+        "换手 12.37%",
+        "开盘后仍上涨 6.06%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "300231",
+      "name": "银信科技",
+      "board": "创业板",
+      "price": 8.26,
+      "pct_change": 3.899,
+      "amount": 357437143.0,
+      "turnover": 9.77272,
+      "volume_ratio": null,
+      "intraday_pct": 4.689480354879594,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.185199360255242,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.90%，未超过追高过滤线",
+        "成交额 3.6亿",
+        "换手 9.77%",
+        "开盘后仍上涨 4.69%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "002912",
+      "name": "中新赛克",
+      "board": "沪深主板",
+      "price": 22.75,
+      "pct_change": 4.598,
+      "amount": 460703462.0,
+      "turnover": 12.57553,
+      "volume_ratio": null,
+      "intraday_pct": 4.357798165137616,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 8.136396974612799,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.60%，未超过追高过滤线",
+        "成交额 4.6亿",
+        "换手 12.58%",
+        "开盘后仍上涨 4.36%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "002693",
+      "name": "双成药业",
+      "board": "沪深主板",
+      "price": 8.55,
+      "pct_change": 4.523,
+      "amount": 480817898.0,
+      "turnover": 14.00477,
+      "volume_ratio": null,
+      "intraday_pct": 5.295566502463078,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 7.991561251009183,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.52%，未超过追高过滤线",
+        "成交额 4.8亿",
+        "换手 14.00%",
+        "开盘后仍上涨 5.30%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "002279",
+      "name": "久其软件",
+      "board": "沪深主板",
+      "price": 5.91,
+      "pct_change": 3.866,
+      "amount": 337113643.0,
+      "turnover": 7.19682,
+      "volume_ratio": null,
+      "intraday_pct": 3.866432337434089,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 7.974275657576627,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.87%，未超过追高过滤线",
+        "成交额 3.4亿",
+        "换手 7.20%",
+        "开盘后仍上涨 3.87%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "002190",
+      "name": "成飞集成",
+      "board": "沪深主板",
+      "price": 19.9,
+      "pct_change": 5.403,
+      "amount": 308043611.0,
+      "turnover": 4.25415,
+      "volume_ratio": null,
+      "intraday_pct": -1.4851485148514865,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 7.898946911415687,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 5.40%，未超过追高过滤线",
+        "成交额 3.1亿",
+        "换手 4.25%",
+        "开盘后回落 -1.49%，可能是高开回落，不急买",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "300085",
+      "name": "银之杰",
+      "board": "创业板",
+      "price": 28.12,
+      "pct_change": 1.22,
+      "amount": 1501081941.71,
+      "turnover": 8.81,
+      "volume_ratio": 1.52,
+      "intraday_pct": 0.8970218873340485,
+      "industry": "软件开发",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 7.866398433519987,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 1.22%，未超过追高过滤线",
+        "成交额 15.0亿",
+        "量比 1.52",
+        "换手 8.81%",
+        "开盘后仍上涨 0.90%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：软件开发"
+      ]
+    },
+    {
+      "code": "600903",
+      "name": "贵州燃气",
+      "board": "沪深主板",
+      "price": 5.76,
+      "pct_change": 3.971,
+      "amount": 330785682.0,
+      "turnover": 5.04238,
+      "volume_ratio": null,
+      "intraday_pct": 4.347826086956519,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 7.7606504058543235,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.97%，未超过追高过滤线",
+        "成交额 3.3亿",
+        "换手 5.04%",
+        "开盘后仍上涨 4.35%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "688371",
+      "name": "菲沃泰",
+      "board": "科创板",
+      "price": 21.99,
+      "pct_change": 3.288,
+      "amount": 342605724.0,
+      "turnover": 4.66317,
+      "volume_ratio": null,
+      "intraday_pct": 1.1965025310630484,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 7.741343921223463,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 3.29%，未超过追高过滤线",
+        "成交额 3.4亿",
+        "换手 4.66%",
+        "开盘后仍上涨 1.20%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
+      ]
+    },
+    {
+      "code": "001339",
+      "name": "智微智能",
+      "board": "沪深主板",
+      "price": 61.75,
+      "pct_change": 1.51,
+      "amount": 1477786844.1,
+      "turnover": 14.73,
+      "volume_ratio": 2.32,
+      "intraday_pct": -0.5636070853462183,
+      "industry": "计算机设备",
+      "theme_layers": [],
+      "data_source": "eastmoney",
+      "data_quality": "full",
+      "score": 7.706337844759678,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 1.51%，未超过追高过滤线",
+        "成交额 14.8亿",
+        "量比 2.32",
+        "换手 14.73%",
+        "开盘后变化 -0.56%，等待9:40确认",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "行业：计算机设备"
+      ]
+    },
+    {
+      "code": "000582",
+      "name": "北部湾港",
+      "board": "沪深主板",
+      "price": 8.42,
+      "pct_change": 4.988,
+      "amount": 410074979.0,
+      "turnover": 2.28893,
+      "volume_ratio": null,
+      "intraday_pct": 4.987531172069826,
+      "industry": "",
+      "theme_layers": [],
+      "data_source": "sina",
+      "data_quality": "partial",
+      "score": 7.554666042653303,
+      "action": "候选，等回踩/二次确认",
+      "reasons": [
+        "涨幅 4.99%，未超过追高过滤线",
+        "成交额 4.1亿",
+        "换手 2.29%",
+        "开盘后仍上涨 4.99%，承接较好",
+        "未命中当前AI/数字基建主线，降级为全市场异动",
+        "备用源字段不完整：只进观察池，不直接进入今日可操作池"
       ]
     }
   ],
@@ -1433,22 +1512,22 @@
           "code": "300308",
           "name": "中际旭创",
           "role": "光模块核心",
-          "as_of": "20261224",
-          "price": 377.6,
-          "daily_change_pct": 0.47,
+          "as_of": "20261225",
+          "price": 361.74,
+          "daily_change_pct": -4.2,
           "returns": {
-            "5": -17.552784995305572,
-            "10": -8.693023818159828,
-            "20": -12.22279045980752
+            "5": -19.969026548672563,
+            "10": -13.199760047990395,
+            "20": -29.915722173786683
           },
           "relative_returns": {
-            "5": -16.004493031678148,
-            "10": -6.5674435591810845,
-            "20": -13.40995893669563
+            "5": -17.516844106298844,
+            "10": -11.01141483038528,
+            "20": -25.494770708145175
           },
-          "ma20": 440.77750000000003,
+          "ma20": 433.05699999999996,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8526283748619653,
+          "volume_ratio_5_20": 0.8695172947034746,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -1458,7 +1537,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -14.333195319634056,
+            "deviation_from_ma20_pct": -16.468270920456188,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -1545,22 +1624,22 @@
           "code": "300502",
           "name": "新易盛",
           "role": "光模块核心",
-          "as_of": "20261224",
-          "price": 161.8,
-          "daily_change_pct": -1.01,
+          "as_of": "20261225",
+          "price": 156.36,
+          "daily_change_pct": -3.36,
           "returns": {
-            "5": -19.92081168027716,
-            "10": -11.840026153762317,
-            "20": -14.405120880283551
+            "5": -20.826370955491413,
+            "10": -13.13333333333333,
+            "20": -31.070357961558802
           },
           "relative_returns": {
-            "5": -18.372519716649737,
-            "10": -9.714445894783573,
-            "20": -15.592289357171662
+            "5": -18.374188513117694,
+            "10": -10.944988115728215,
+            "20": -26.64940649591729
           },
-          "ma20": 194.68500000000003,
+          "ma20": 191.16100000000003,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8399821892562271,
+          "volume_ratio_5_20": 0.8482251340590705,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -1570,7 +1649,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 4,
-            "deviation_from_ma20_pct": -16.891388653465864,
+            "deviation_from_ma20_pct": -18.205073210539812,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -1677,24 +1756,24 @@
           "code": "688008",
           "name": "澜起科技",
           "role": "服务器互连验证",
-          "as_of": "20261224",
-          "price": 138.54,
-          "daily_change_pct": 2.62,
+          "as_of": "20261225",
+          "price": 135.66,
+          "daily_change_pct": -2.08,
           "returns": {
-            "5": -7.609203067689229,
-            "10": -6.010854816824973,
-            "20": 10.920736589271396
+            "5": -9.306056959486575,
+            "10": -5.588419514232024,
+            "20": -6.117647058823527
           },
           "relative_returns": {
-            "5": -6.060911104061805,
-            "10": -3.88527455784623,
-            "20": 9.733568112383285
+            "5": -6.853874517112857,
+            "10": -3.4000742966269097,
+            "20": -1.6966955931820173
           },
-          "ma20": 145.786,
+          "ma20": 145.344,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.6726933741038956,
+          "volume_ratio_5_20": 0.6988423076595297,
           "is_chase": false,
-          "signal_score": 1,
+          "signal_score": 0,
           "data_ready": true,
           "source": "Tencent Finance quote / daily bars fallback route",
           "mason": {
@@ -1702,7 +1781,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -4.970298931310283,
+            "deviation_from_ma20_pct": -6.662813738441215,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -1819,22 +1898,22 @@
           "code": "300394",
           "name": "天孚通信",
           "role": "器件环节验证",
-          "as_of": "20261224",
-          "price": 129.7,
-          "daily_change_pct": -2.86,
+          "as_of": "20261225",
+          "price": 125.25,
+          "daily_change_pct": -3.43,
           "returns": {
-            "5": -15.888456549935148,
-            "10": -6.3875857091302946,
-            "20": -3.2017314724979595
+            "5": -17.052980132450337,
+            "10": -6.994876364446412,
+            "20": -21.972339895340156
           },
           "relative_returns": {
-            "5": -14.340164586307724,
-            "10": -4.262005450151552,
-            "20": -4.388899949386071
+            "5": -14.600797690076618,
+            "10": -4.806531146841298,
+            "20": -17.551388429698648
           },
-          "ma20": 145.473,
+          "ma20": 143.7095,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8040100969094335,
+          "volume_ratio_5_20": 0.7916740186354214,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -1843,8 +1922,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -10.842561849965302,
+            "down_days_last_5": 4,
+            "deviation_from_ma20_pct": -12.845010246365057,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -1977,7 +2056,7 @@
         "eligible": 4,
         "threshold": 2,
         "above_ma20": 0,
-        "relative_20d_positive": 1,
+        "relative_20d_positive": 0,
         "breadth_ok": false
       },
       "status": "观察：趋势或扩散未确认",
@@ -1997,22 +2076,22 @@
           "code": "300308",
           "name": "中际旭创",
           "role": "光模块核心",
-          "as_of": "20261224",
-          "price": 377.6,
-          "daily_change_pct": 0.47,
+          "as_of": "20261225",
+          "price": 361.74,
+          "daily_change_pct": -4.2,
           "returns": {
-            "5": -17.552784995305572,
-            "10": -8.693023818159828,
-            "20": -12.22279045980752
+            "5": -19.969026548672563,
+            "10": -13.199760047990395,
+            "20": -29.915722173786683
           },
           "relative_returns": {
-            "5": -16.004493031678148,
-            "10": -6.5674435591810845,
-            "20": -13.40995893669563
+            "5": -17.516844106298844,
+            "10": -11.01141483038528,
+            "20": -25.494770708145175
           },
-          "ma20": 440.77750000000003,
+          "ma20": 433.05699999999996,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8526283748619653,
+          "volume_ratio_5_20": 0.8695172947034746,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -2022,7 +2101,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -14.333195319634056,
+            "deviation_from_ma20_pct": -16.468270920456188,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -2109,22 +2188,22 @@
           "code": "300502",
           "name": "新易盛",
           "role": "光模块核心",
-          "as_of": "20261224",
-          "price": 161.8,
-          "daily_change_pct": -1.01,
+          "as_of": "20261225",
+          "price": 156.36,
+          "daily_change_pct": -3.36,
           "returns": {
-            "5": -19.92081168027716,
-            "10": -11.840026153762317,
-            "20": -14.405120880283551
+            "5": -20.826370955491413,
+            "10": -13.13333333333333,
+            "20": -31.070357961558802
           },
           "relative_returns": {
-            "5": -18.372519716649737,
-            "10": -9.714445894783573,
-            "20": -15.592289357171662
+            "5": -18.374188513117694,
+            "10": -10.944988115728215,
+            "20": -26.64940649591729
           },
-          "ma20": 194.68500000000003,
+          "ma20": 191.16100000000003,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8399821892562271,
+          "volume_ratio_5_20": 0.8482251340590705,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -2134,7 +2213,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 4,
-            "deviation_from_ma20_pct": -16.891388653465864,
+            "deviation_from_ma20_pct": -18.205073210539812,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -2241,24 +2320,24 @@
           "code": "688008",
           "name": "澜起科技",
           "role": "服务器互连验证",
-          "as_of": "20261224",
-          "price": 138.54,
-          "daily_change_pct": 2.62,
+          "as_of": "20261225",
+          "price": 135.66,
+          "daily_change_pct": -2.08,
           "returns": {
-            "5": -7.609203067689229,
-            "10": -6.010854816824973,
-            "20": 10.920736589271396
+            "5": -9.306056959486575,
+            "10": -5.588419514232024,
+            "20": -6.117647058823527
           },
           "relative_returns": {
-            "5": -6.060911104061805,
-            "10": -3.88527455784623,
-            "20": 9.733568112383285
+            "5": -6.853874517112857,
+            "10": -3.4000742966269097,
+            "20": -1.6966955931820173
           },
-          "ma20": 145.786,
+          "ma20": 145.344,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.6726933741038956,
+          "volume_ratio_5_20": 0.6988423076595297,
           "is_chase": false,
-          "signal_score": 1,
+          "signal_score": 0,
           "data_ready": true,
           "source": "Tencent Finance quote / daily bars fallback route",
           "mason": {
@@ -2266,7 +2345,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -4.970298931310283,
+            "deviation_from_ma20_pct": -6.662813738441215,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -2383,22 +2462,22 @@
           "code": "300394",
           "name": "天孚通信",
           "role": "器件环节验证",
-          "as_of": "20261224",
-          "price": 129.7,
-          "daily_change_pct": -2.86,
+          "as_of": "20261225",
+          "price": 125.25,
+          "daily_change_pct": -3.43,
           "returns": {
-            "5": -15.888456549935148,
-            "10": -6.3875857091302946,
-            "20": -3.2017314724979595
+            "5": -17.052980132450337,
+            "10": -6.994876364446412,
+            "20": -21.972339895340156
           },
           "relative_returns": {
-            "5": -14.340164586307724,
-            "10": -4.262005450151552,
-            "20": -4.388899949386071
+            "5": -14.600797690076618,
+            "10": -4.806531146841298,
+            "20": -17.551388429698648
           },
-          "ma20": 145.473,
+          "ma20": 143.7095,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8040100969094335,
+          "volume_ratio_5_20": 0.7916740186354214,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -2407,8 +2486,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -10.842561849965302,
+            "down_days_last_5": 4,
+            "deviation_from_ma20_pct": -12.845010246365057,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -2541,48 +2620,48 @@
         {
           "symbol": "NVDA",
           "as_of": "2026-12-24",
-          "price": 142.63009643554688,
-          "return_20d": -4.467452431262631,
+          "price": 141.8300018310547,
+          "return_20d": -5.003349677168789,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "MSFT",
           "as_of": "2026-12-24",
-          "price": 463.29998779296875,
-          "return_20d": -5.435471451211049,
+          "price": 466.6300048828125,
+          "return_20d": -4.755779017674444,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "AMZN",
           "as_of": "2026-12-24",
-          "price": 273.760009765625,
-          "return_20d": 11.999352767132754,
+          "price": 274.2099914550781,
+          "return_20d": 12.18344706936103,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "META",
           "as_of": "2026-12-24",
-          "price": 739.9099731445312,
-          "return_20d": 21.31859111860388,
+          "price": 736.8900146484375,
+          "return_20d": 20.82342667525183,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "GOOGL",
           "as_of": "2026-12-24",
-          "price": 292.1332092285156,
-          "return_20d": 6.969316257644342,
+          "price": 292.9100036621094,
+          "return_20d": 7.253752147879844,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "AVGO",
           "as_of": "2026-12-24",
-          "price": 399.4599914550781,
-          "return_20d": 32.772721832150275,
+          "price": 398.3800048828125,
+          "return_20d": 32.4137553278464,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         }
@@ -2598,22 +2677,22 @@
           "code": "600549",
           "name": "厦门钨业",
           "role": "钨/稀土核心",
-          "as_of": "20261224",
-          "price": 33.38,
-          "daily_change_pct": -2.23,
+          "as_of": "20261225",
+          "price": 33.71,
+          "daily_change_pct": 0.99,
           "returns": {
-            "5": -0.417661097852029,
-            "10": -1.0962962962962841,
-            "20": 8.800521512385927
+            "5": -0.5604719764011779,
+            "10": 2.462006079027357,
+            "20": 1.3529765484064926
           },
           "relative_returns": {
-            "5": 1.130630865775395,
-            "10": 1.029283962682459,
-            "20": 7.613353035497815
+            "5": 1.8917104659725403,
+            "10": 4.650351296632471,
+            "20": 5.7739280140480025
           },
-          "ma20": 34.021499999999996,
+          "ma20": 34.044,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8502670827830446,
+          "volume_ratio_5_20": 0.9010666511798981,
           "is_chase": false,
           "signal_score": 2,
           "data_ready": true,
@@ -2623,7 +2702,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 2,
-            "deviation_from_ma20_pct": -1.885572358655537,
+            "deviation_from_ma20_pct": -0.9810833039595703,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -2635,11 +2714,11 @@
             "reason": "诊断阈值未通过",
             "horizons": {
               "1": {
-                "observations": 10,
-                "win_rate": 0.6,
-                "net_return": -0.0094,
+                "observations": 11,
+                "win_rate": 0.5455,
+                "net_return": -0.0099,
                 "max_drawdown": -0.1589,
-                "cumulative_return": -0.1012,
+                "cumulative_return": -0.1138,
                 "trades": [
                   {
                     "signal_date": "2026-11-05",
@@ -2690,15 +2769,20 @@
                     "signal_date": "2026-12-21",
                     "entry_date": "2026-12-22",
                     "exit_date": "2026-12-23"
+                  },
+                  {
+                    "signal_date": "2026-12-23",
+                    "entry_date": "2026-12-24",
+                    "exit_date": "2026-12-25"
                   }
                 ]
               },
               "3": {
-                "observations": 5,
-                "win_rate": 0.4,
-                "net_return": -0.0172,
+                "observations": 6,
+                "win_rate": 0.3333,
+                "net_return": -0.0193,
                 "max_drawdown": -0.1806,
-                "cumulative_return": -0.0944,
+                "cumulative_return": -0.1214,
                 "trades": [
                   {
                     "signal_date": "2026-11-05",
@@ -2724,6 +2808,11 @@
                     "signal_date": "2026-12-15",
                     "entry_date": "2026-12-16",
                     "exit_date": "2026-12-21"
+                  },
+                  {
+                    "signal_date": "2026-12-21",
+                    "entry_date": "2026-12-22",
+                    "exit_date": "2026-12-25"
                   }
                 ]
               },
@@ -2765,22 +2854,22 @@
           "code": "000657",
           "name": "中钨高新",
           "role": "钨验证",
-          "as_of": "20261224",
-          "price": 33.11,
-          "daily_change_pct": -3.83,
+          "as_of": "20261225",
+          "price": 32.12,
+          "daily_change_pct": -2.99,
           "returns": {
-            "5": -8.434734513274334,
-            "10": -10.850834679590736,
-            "20": 0.1209555488357994
+            "5": -10.728182323513058,
+            "10": -10.950928749653455,
+            "20": -11.70973062122046
           },
           "relative_returns": {
-            "5": -6.88644254964691,
-            "10": -8.725254420611993,
-            "20": -1.0662129280523125
+            "5": -8.27599988113934,
+            "10": -8.76258353204834,
+            "20": -7.2887791555789505
           },
-          "ma20": 36.62599999999999,
+          "ma20": 36.413,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.7917365948872902,
+          "volume_ratio_5_20": 0.8439439037572012,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -2789,8 +2878,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -9.59973789111558,
+            "down_days_last_5": 4,
+            "deviation_from_ma20_pct": -11.789745420591547,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -2912,22 +3001,22 @@
           "code": "000960",
           "name": "锡业股份",
           "role": "锡验证",
-          "as_of": "20261224",
-          "price": 20.5,
-          "daily_change_pct": 0.64,
+          "as_of": "20261225",
+          "price": 19.99,
+          "daily_change_pct": -2.49,
           "returns": {
-            "5": -4.739776951672859,
-            "10": -5.399169358560229,
-            "20": 7.8947368421052655
+            "5": -5.88512241054614,
+            "10": -5.395172740179843,
+            "20": -2.8196402527953413
           },
           "relative_returns": {
-            "5": -3.191484988045435,
-            "10": -3.273589099581486,
-            "20": 6.707568365217154
+            "5": -3.432939968172422,
+            "10": -3.206827522574729,
+            "20": 1.6013112128461686
           },
-          "ma20": 21.236,
+          "ma20": 21.207,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.6169915920802821,
+          "volume_ratio_5_20": 0.6407117308466707,
           "is_chase": false,
           "signal_score": 1,
           "data_ready": true,
@@ -2936,8 +3025,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 2,
-            "deviation_from_ma20_pct": -3.4658127707666257,
+            "down_days_last_5": 3,
+            "deviation_from_ma20_pct": -5.738671193473864,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -3044,22 +3133,22 @@
           "code": "600301",
           "name": "华锡有色",
           "role": "锡/锑验证",
-          "as_of": "20261224",
-          "price": 44.89,
-          "daily_change_pct": 0.27,
+          "as_of": "20261225",
+          "price": 44.88,
+          "daily_change_pct": -0.02,
           "returns": {
-            "5": -0.08902737591809373,
-            "10": -2.285589899869389,
-            "20": 2.4184348619666896
+            "5": -0.04454342984409054,
+            "10": -2.136938508504138,
+            "20": -0.664010624169975
           },
           "relative_returns": {
-            "5": 1.4592645877093302,
-            "10": -0.16000964089064595,
-            "20": 1.2312663850785777
+            "5": 2.4076390125296276,
+            "10": 0.05140670910097622,
+            "20": 3.756940841471535
           },
-          "ma20": 45.12749999999999,
+          "ma20": 45.1125,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.5442123215874257,
+          "volume_ratio_5_20": 0.5872333899641284,
           "is_chase": false,
           "signal_score": 2,
           "data_ready": true,
@@ -3068,8 +3157,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 1,
-            "deviation_from_ma20_pct": -0.5262866323195172,
+            "down_days_last_5": 2,
+            "deviation_from_ma20_pct": -0.51537822111387,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -3231,22 +3320,22 @@
           "code": "600111",
           "name": "北方稀土",
           "role": "稀土温度计",
-          "as_of": "20261224",
-          "price": 34.73,
-          "daily_change_pct": -1.03,
+          "as_of": "20261225",
+          "price": 36.01,
+          "daily_change_pct": 3.69,
           "returns": {
-            "5": 4.671488848704031,
-            "10": 0.579206487112649,
-            "20": 12.431207510521203
+            "5": 9.552783693337386,
+            "10": 6.5699911216336115,
+            "20": 11.279357231149568
           },
           "relative_returns": {
-            "5": 6.219780812331455,
-            "10": 2.704786746091392,
-            "20": 11.24403903363309
+            "5": 12.004966135711104,
+            "10": 8.758336339238726,
+            "20": 15.700308696791078
           },
-          "ma20": 33.98350000000001,
+          "ma20": 34.166000000000004,
           "above_ma20": true,
-          "volume_ratio_5_20": 1.1355697848047177,
+          "volume_ratio_5_20": 1.3755510071648467,
           "is_chase": false,
           "signal_score": 4,
           "data_ready": true,
@@ -3256,7 +3345,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 1,
-            "deviation_from_ma20_pct": 2.196654258684333,
+            "deviation_from_ma20_pct": 5.397178481531329,
             "overextended": false,
             "status": "观察：趋势延续，等待合适回踩",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -3270,14 +3359,14 @@
               "1": {
                 "observations": 12,
                 "win_rate": 0.3333,
-                "net_return": -0.0111,
-                "max_drawdown": -0.1279,
-                "cumulative_return": -0.1279,
+                "net_return": -0.0102,
+                "max_drawdown": -0.1261,
+                "cumulative_return": -0.1181,
                 "trades": [
                   {
-                    "signal_date": "2026-10-23",
-                    "entry_date": "2026-10-26",
-                    "exit_date": "2026-10-27"
+                    "signal_date": "2026-10-26",
+                    "entry_date": "2026-10-27",
+                    "exit_date": "2026-10-28"
                   },
                   {
                     "signal_date": "2026-11-02",
@@ -3339,14 +3428,14 @@
               "3": {
                 "observations": 7,
                 "win_rate": 0.4286,
-                "net_return": -0.0284,
-                "max_drawdown": -0.1883,
-                "cumulative_return": -0.1883,
+                "net_return": -0.0317,
+                "max_drawdown": -0.208,
+                "cumulative_return": -0.208,
                 "trades": [
                   {
-                    "signal_date": "2026-10-23",
-                    "entry_date": "2026-10-26",
-                    "exit_date": "2026-10-29"
+                    "signal_date": "2026-10-26",
+                    "entry_date": "2026-10-27",
+                    "exit_date": "2026-10-30"
                   },
                   {
                     "signal_date": "2026-11-02",
@@ -3383,24 +3472,24 @@
               "5": {
                 "observations": 5,
                 "win_rate": 0.2,
-                "net_return": -0.0381,
-                "max_drawdown": -0.1833,
-                "cumulative_return": -0.1811,
+                "net_return": -0.0292,
+                "max_drawdown": -0.1583,
+                "cumulative_return": -0.1431,
                 "trades": [
                   {
-                    "signal_date": "2026-10-23",
-                    "entry_date": "2026-10-26",
-                    "exit_date": "2026-11-02"
+                    "signal_date": "2026-10-26",
+                    "entry_date": "2026-10-27",
+                    "exit_date": "2026-11-03"
                   },
                   {
-                    "signal_date": "2026-11-02",
-                    "entry_date": "2026-11-03",
-                    "exit_date": "2026-11-10"
+                    "signal_date": "2026-11-03",
+                    "entry_date": "2026-11-04",
+                    "exit_date": "2026-11-11"
                   },
                   {
-                    "signal_date": "2026-11-10",
-                    "entry_date": "2026-11-11",
-                    "exit_date": "2026-11-18"
+                    "signal_date": "2026-11-11",
+                    "entry_date": "2026-11-12",
+                    "exit_date": "2026-11-19"
                   },
                   {
                     "signal_date": "2026-12-02",
@@ -3444,22 +3533,22 @@
           "code": "600549",
           "name": "厦门钨业",
           "role": "钨/稀土核心",
-          "as_of": "20261224",
-          "price": 33.38,
-          "daily_change_pct": -2.23,
+          "as_of": "20261225",
+          "price": 33.71,
+          "daily_change_pct": 0.99,
           "returns": {
-            "5": -0.417661097852029,
-            "10": -1.0962962962962841,
-            "20": 8.800521512385927
+            "5": -0.5604719764011779,
+            "10": 2.462006079027357,
+            "20": 1.3529765484064926
           },
           "relative_returns": {
-            "5": 1.130630865775395,
-            "10": 1.029283962682459,
-            "20": 7.613353035497815
+            "5": 1.8917104659725403,
+            "10": 4.650351296632471,
+            "20": 5.7739280140480025
           },
-          "ma20": 34.021499999999996,
+          "ma20": 34.044,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.8502670827830446,
+          "volume_ratio_5_20": 0.9010666511798981,
           "is_chase": false,
           "signal_score": 2,
           "data_ready": true,
@@ -3469,7 +3558,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 2,
-            "deviation_from_ma20_pct": -1.885572358655537,
+            "deviation_from_ma20_pct": -0.9810833039595703,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -3481,11 +3570,11 @@
             "reason": "诊断阈值未通过",
             "horizons": {
               "1": {
-                "observations": 10,
-                "win_rate": 0.6,
-                "net_return": -0.0094,
+                "observations": 11,
+                "win_rate": 0.5455,
+                "net_return": -0.0099,
                 "max_drawdown": -0.1589,
-                "cumulative_return": -0.1012,
+                "cumulative_return": -0.1138,
                 "trades": [
                   {
                     "signal_date": "2026-11-05",
@@ -3536,15 +3625,20 @@
                     "signal_date": "2026-12-21",
                     "entry_date": "2026-12-22",
                     "exit_date": "2026-12-23"
+                  },
+                  {
+                    "signal_date": "2026-12-23",
+                    "entry_date": "2026-12-24",
+                    "exit_date": "2026-12-25"
                   }
                 ]
               },
               "3": {
-                "observations": 5,
-                "win_rate": 0.4,
-                "net_return": -0.0172,
+                "observations": 6,
+                "win_rate": 0.3333,
+                "net_return": -0.0193,
                 "max_drawdown": -0.1806,
-                "cumulative_return": -0.0944,
+                "cumulative_return": -0.1214,
                 "trades": [
                   {
                     "signal_date": "2026-11-05",
@@ -3570,6 +3664,11 @@
                     "signal_date": "2026-12-15",
                     "entry_date": "2026-12-16",
                     "exit_date": "2026-12-21"
+                  },
+                  {
+                    "signal_date": "2026-12-21",
+                    "entry_date": "2026-12-22",
+                    "exit_date": "2026-12-25"
                   }
                 ]
               },
@@ -3611,22 +3710,22 @@
           "code": "000657",
           "name": "中钨高新",
           "role": "钨验证",
-          "as_of": "20261224",
-          "price": 33.11,
-          "daily_change_pct": -3.83,
+          "as_of": "20261225",
+          "price": 32.12,
+          "daily_change_pct": -2.99,
           "returns": {
-            "5": -8.434734513274334,
-            "10": -10.850834679590736,
-            "20": 0.1209555488357994
+            "5": -10.728182323513058,
+            "10": -10.950928749653455,
+            "20": -11.70973062122046
           },
           "relative_returns": {
-            "5": -6.88644254964691,
-            "10": -8.725254420611993,
-            "20": -1.0662129280523125
+            "5": -8.27599988113934,
+            "10": -8.76258353204834,
+            "20": -7.2887791555789505
           },
-          "ma20": 36.62599999999999,
+          "ma20": 36.413,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.7917365948872902,
+          "volume_ratio_5_20": 0.8439439037572012,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -3635,8 +3734,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -9.59973789111558,
+            "down_days_last_5": 4,
+            "deviation_from_ma20_pct": -11.789745420591547,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -3758,22 +3857,22 @@
           "code": "000960",
           "name": "锡业股份",
           "role": "锡验证",
-          "as_of": "20261224",
-          "price": 20.5,
-          "daily_change_pct": 0.64,
+          "as_of": "20261225",
+          "price": 19.99,
+          "daily_change_pct": -2.49,
           "returns": {
-            "5": -4.739776951672859,
-            "10": -5.399169358560229,
-            "20": 7.8947368421052655
+            "5": -5.88512241054614,
+            "10": -5.395172740179843,
+            "20": -2.8196402527953413
           },
           "relative_returns": {
-            "5": -3.191484988045435,
-            "10": -3.273589099581486,
-            "20": 6.707568365217154
+            "5": -3.432939968172422,
+            "10": -3.206827522574729,
+            "20": 1.6013112128461686
           },
-          "ma20": 21.236,
+          "ma20": 21.207,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.6169915920802821,
+          "volume_ratio_5_20": 0.6407117308466707,
           "is_chase": false,
           "signal_score": 1,
           "data_ready": true,
@@ -3782,8 +3881,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 2,
-            "deviation_from_ma20_pct": -3.4658127707666257,
+            "down_days_last_5": 3,
+            "deviation_from_ma20_pct": -5.738671193473864,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -3890,22 +3989,22 @@
           "code": "600301",
           "name": "华锡有色",
           "role": "锡/锑验证",
-          "as_of": "20261224",
-          "price": 44.89,
-          "daily_change_pct": 0.27,
+          "as_of": "20261225",
+          "price": 44.88,
+          "daily_change_pct": -0.02,
           "returns": {
-            "5": -0.08902737591809373,
-            "10": -2.285589899869389,
-            "20": 2.4184348619666896
+            "5": -0.04454342984409054,
+            "10": -2.136938508504138,
+            "20": -0.664010624169975
           },
           "relative_returns": {
-            "5": 1.4592645877093302,
-            "10": -0.16000964089064595,
-            "20": 1.2312663850785777
+            "5": 2.4076390125296276,
+            "10": 0.05140670910097622,
+            "20": 3.756940841471535
           },
-          "ma20": 45.12749999999999,
+          "ma20": 45.1125,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.5442123215874257,
+          "volume_ratio_5_20": 0.5872333899641284,
           "is_chase": false,
           "signal_score": 2,
           "data_ready": true,
@@ -3914,8 +4013,8 @@
             "trend_ok": false,
             "pullback_candidate": false,
             "double_drop_observed": false,
-            "down_days_last_5": 1,
-            "deviation_from_ma20_pct": -0.5262866323195172,
+            "down_days_last_5": 2,
+            "deviation_from_ma20_pct": -0.51537822111387,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4077,22 +4176,22 @@
           "code": "600111",
           "name": "北方稀土",
           "role": "稀土温度计",
-          "as_of": "20261224",
-          "price": 34.73,
-          "daily_change_pct": -1.03,
+          "as_of": "20261225",
+          "price": 36.01,
+          "daily_change_pct": 3.69,
           "returns": {
-            "5": 4.671488848704031,
-            "10": 0.579206487112649,
-            "20": 12.431207510521203
+            "5": 9.552783693337386,
+            "10": 6.5699911216336115,
+            "20": 11.279357231149568
           },
           "relative_returns": {
-            "5": 6.219780812331455,
-            "10": 2.704786746091392,
-            "20": 11.24403903363309
+            "5": 12.004966135711104,
+            "10": 8.758336339238726,
+            "20": 15.700308696791078
           },
-          "ma20": 33.98350000000001,
+          "ma20": 34.166000000000004,
           "above_ma20": true,
-          "volume_ratio_5_20": 1.1355697848047177,
+          "volume_ratio_5_20": 1.3755510071648467,
           "is_chase": false,
           "signal_score": 4,
           "data_ready": true,
@@ -4102,7 +4201,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 1,
-            "deviation_from_ma20_pct": 2.196654258684333,
+            "deviation_from_ma20_pct": 5.397178481531329,
             "overextended": false,
             "status": "观察：趋势延续，等待合适回踩",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4116,14 +4215,14 @@
               "1": {
                 "observations": 12,
                 "win_rate": 0.3333,
-                "net_return": -0.0111,
-                "max_drawdown": -0.1279,
-                "cumulative_return": -0.1279,
+                "net_return": -0.0102,
+                "max_drawdown": -0.1261,
+                "cumulative_return": -0.1181,
                 "trades": [
                   {
-                    "signal_date": "2026-10-23",
-                    "entry_date": "2026-10-26",
-                    "exit_date": "2026-10-27"
+                    "signal_date": "2026-10-26",
+                    "entry_date": "2026-10-27",
+                    "exit_date": "2026-10-28"
                   },
                   {
                     "signal_date": "2026-11-02",
@@ -4185,14 +4284,14 @@
               "3": {
                 "observations": 7,
                 "win_rate": 0.4286,
-                "net_return": -0.0284,
-                "max_drawdown": -0.1883,
-                "cumulative_return": -0.1883,
+                "net_return": -0.0317,
+                "max_drawdown": -0.208,
+                "cumulative_return": -0.208,
                 "trades": [
                   {
-                    "signal_date": "2026-10-23",
-                    "entry_date": "2026-10-26",
-                    "exit_date": "2026-10-29"
+                    "signal_date": "2026-10-26",
+                    "entry_date": "2026-10-27",
+                    "exit_date": "2026-10-30"
                   },
                   {
                     "signal_date": "2026-11-02",
@@ -4229,24 +4328,24 @@
               "5": {
                 "observations": 5,
                 "win_rate": 0.2,
-                "net_return": -0.0381,
-                "max_drawdown": -0.1833,
-                "cumulative_return": -0.1811,
+                "net_return": -0.0292,
+                "max_drawdown": -0.1583,
+                "cumulative_return": -0.1431,
                 "trades": [
                   {
-                    "signal_date": "2026-10-23",
-                    "entry_date": "2026-10-26",
-                    "exit_date": "2026-11-02"
+                    "signal_date": "2026-10-26",
+                    "entry_date": "2026-10-27",
+                    "exit_date": "2026-11-03"
                   },
                   {
-                    "signal_date": "2026-11-02",
-                    "entry_date": "2026-11-03",
-                    "exit_date": "2026-11-10"
+                    "signal_date": "2026-11-03",
+                    "entry_date": "2026-11-04",
+                    "exit_date": "2026-11-11"
                   },
                   {
-                    "signal_date": "2026-11-10",
-                    "entry_date": "2026-11-11",
-                    "exit_date": "2026-11-18"
+                    "signal_date": "2026-11-11",
+                    "entry_date": "2026-11-12",
+                    "exit_date": "2026-11-19"
                   },
                   {
                     "signal_date": "2026-12-02",
@@ -4270,17 +4369,17 @@
         {
           "symbol": "MP",
           "as_of": "2026-12-24",
-          "price": 38.93949890136719,
-          "return_20d": 10.310197572145064,
+          "price": 41.560001373291016,
+          "return_20d": 17.733717483082145,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "FCX",
           "as_of": "2026-12-24",
-          "price": 51.45000076293945,
-          "return_20d": 5.973226717715785,
-          "above_ma20": true,
+          "price": 51.18000030517578,
+          "return_20d": 5.417098062707337,
+          "above_ma20": false,
           "source": "Yahoo Finance chart"
         }
       ]
@@ -4295,22 +4394,22 @@
           "code": "002463",
           "name": "沪电股份",
           "role": "高端PCB核心",
-          "as_of": "20261224",
-          "price": 68.59,
-          "daily_change_pct": 0.94,
+          "as_of": "20261225",
+          "price": 66.56,
+          "daily_change_pct": -2.96,
           "returns": {
-            "5": -16.9914074791238,
-            "10": -13.734121494151685,
-            "20": -15.414971019854484
+            "5": -18.481322718922232,
+            "10": -14.66666666666666,
+            "20": -25.381165919282513
           },
           "relative_returns": {
-            "5": -15.443115515496377,
-            "10": -11.608541235172941,
-            "20": -16.602139496742595
+            "5": -16.029140276548514,
+            "10": -12.478321449061546,
+            "20": -20.960214453641
           },
-          "ma20": 81.50850000000001,
+          "ma20": 80.3765,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.9566959773688543,
+          "volume_ratio_5_20": 0.9824706928932163,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -4320,7 +4419,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -15.849267254335444,
+            "deviation_from_ma20_pct": -17.189725852705692,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4402,22 +4501,22 @@
           "code": "600183",
           "name": "生益科技",
           "role": "覆铜板/材料验证",
-          "as_of": "20261224",
-          "price": 56.61,
-          "daily_change_pct": 0.75,
+          "as_of": "20261225",
+          "price": 54.28,
+          "daily_change_pct": -4.12,
           "returns": {
-            "5": -15.101979604079197,
-            "10": -13.506493506493511,
-            "20": -8.472109943411487
+            "5": -17.041112639462032,
+            "10": -15.412186379928317,
+            "20": -20.223398001175784
           },
           "relative_returns": {
-            "5": -13.553687640451773,
-            "10": -11.380913247514767,
-            "20": -9.6592784202996
+            "5": -14.588930197088313,
+            "10": -13.223841162323202,
+            "20": -15.802446535534274
           },
-          "ma20": 66.55000000000001,
+          "ma20": 65.86200000000001,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.7537310653859368,
+          "volume_ratio_5_20": 0.7598449355533358,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -4427,7 +4526,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -14.93613824192338,
+            "deviation_from_ma20_pct": -17.5852540159728,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4482,16 +4581,21 @@
                 ]
               },
               "5": {
-                "observations": 1,
+                "observations": 2,
                 "win_rate": 0.0,
-                "net_return": -0.1512,
-                "max_drawdown": -0.1706,
-                "cumulative_return": -0.1512,
+                "net_return": -0.1784,
+                "max_drawdown": -0.3412,
+                "cumulative_return": -0.3257,
                 "trades": [
                   {
                     "signal_date": "2026-12-01",
                     "entry_date": "2026-12-02",
                     "exit_date": "2026-12-09"
+                  },
+                  {
+                    "signal_date": "2026-12-17",
+                    "entry_date": "2026-12-18",
+                    "exit_date": "2026-12-25"
                   }
                 ]
               }
@@ -4504,22 +4608,22 @@
           "code": "300476",
           "name": "胜宏科技",
           "role": "PCB验证",
-          "as_of": "20261224",
-          "price": 115.71,
-          "daily_change_pct": 1.41,
+          "as_of": "20261225",
+          "price": 109.48,
+          "daily_change_pct": -5.38,
           "returns": {
-            "5": -12.00760456273765,
-            "10": -11.231300345224394,
-            "20": -6.45917542441391
+            "5": -15.433338482929093,
+            "10": -14.133333333333331,
+            "20": -23.09637538634448
           },
           "relative_returns": {
-            "5": -10.459312599110227,
-            "10": -9.10572008624565,
-            "20": -7.646343901302022
+            "5": -12.981156040555375,
+            "10": -11.944988115728217,
+            "20": -18.67542392070297
           },
-          "ma20": 129.8655,
+          "ma20": 128.2215,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.7004777302990275,
+          "volume_ratio_5_20": 0.7096252665274025,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -4529,7 +4633,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -10.900123589405965,
+            "deviation_from_ma20_pct": -14.616503472506553,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4636,22 +4740,22 @@
           "code": "002916",
           "name": "深南电路",
           "role": "高端PCB验证",
-          "as_of": "20261224",
-          "price": 178.41,
-          "daily_change_pct": 0.7,
+          "as_of": "20261225",
+          "price": 173.44,
+          "daily_change_pct": -2.79,
           "returns": {
-            "5": -18.38517840805124,
-            "10": -21.172624044536747,
-            "20": -12.74514598718639
+            "5": -20.198766908990528,
+            "10": -21.74344628434779,
+            "20": -22.88813800462386
           },
           "relative_returns": {
-            "5": -16.836886444423815,
-            "10": -19.047043785558003,
-            "20": -13.932314464074501
+            "5": -17.74658446661681,
+            "10": -19.555101066742676,
+            "20": -18.467186538982347
           },
-          "ma20": 222.74300000000002,
+          "ma20": 220.169,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.9398849880970742,
+          "volume_ratio_5_20": 0.9407332948855156,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -4661,7 +4765,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -19.903206834782697,
+            "deviation_from_ma20_pct": -21.22415053890421,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4779,22 +4883,22 @@
           "code": "002463",
           "name": "沪电股份",
           "role": "高端PCB核心",
-          "as_of": "20261224",
-          "price": 68.59,
-          "daily_change_pct": 0.94,
+          "as_of": "20261225",
+          "price": 66.56,
+          "daily_change_pct": -2.96,
           "returns": {
-            "5": -16.9914074791238,
-            "10": -13.734121494151685,
-            "20": -15.414971019854484
+            "5": -18.481322718922232,
+            "10": -14.66666666666666,
+            "20": -25.381165919282513
           },
           "relative_returns": {
-            "5": -15.443115515496377,
-            "10": -11.608541235172941,
-            "20": -16.602139496742595
+            "5": -16.029140276548514,
+            "10": -12.478321449061546,
+            "20": -20.960214453641
           },
-          "ma20": 81.50850000000001,
+          "ma20": 80.3765,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.9566959773688543,
+          "volume_ratio_5_20": 0.9824706928932163,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -4804,7 +4908,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -15.849267254335444,
+            "deviation_from_ma20_pct": -17.189725852705692,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4886,22 +4990,22 @@
           "code": "600183",
           "name": "生益科技",
           "role": "覆铜板/材料验证",
-          "as_of": "20261224",
-          "price": 56.61,
-          "daily_change_pct": 0.75,
+          "as_of": "20261225",
+          "price": 54.28,
+          "daily_change_pct": -4.12,
           "returns": {
-            "5": -15.101979604079197,
-            "10": -13.506493506493511,
-            "20": -8.472109943411487
+            "5": -17.041112639462032,
+            "10": -15.412186379928317,
+            "20": -20.223398001175784
           },
           "relative_returns": {
-            "5": -13.553687640451773,
-            "10": -11.380913247514767,
-            "20": -9.6592784202996
+            "5": -14.588930197088313,
+            "10": -13.223841162323202,
+            "20": -15.802446535534274
           },
-          "ma20": 66.55000000000001,
+          "ma20": 65.86200000000001,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.7537310653859368,
+          "volume_ratio_5_20": 0.7598449355533358,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -4911,7 +5015,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -14.93613824192338,
+            "deviation_from_ma20_pct": -17.5852540159728,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -4966,16 +5070,21 @@
                 ]
               },
               "5": {
-                "observations": 1,
+                "observations": 2,
                 "win_rate": 0.0,
-                "net_return": -0.1512,
-                "max_drawdown": -0.1706,
-                "cumulative_return": -0.1512,
+                "net_return": -0.1784,
+                "max_drawdown": -0.3412,
+                "cumulative_return": -0.3257,
                 "trades": [
                   {
                     "signal_date": "2026-12-01",
                     "entry_date": "2026-12-02",
                     "exit_date": "2026-12-09"
+                  },
+                  {
+                    "signal_date": "2026-12-17",
+                    "entry_date": "2026-12-18",
+                    "exit_date": "2026-12-25"
                   }
                 ]
               }
@@ -4988,22 +5097,22 @@
           "code": "300476",
           "name": "胜宏科技",
           "role": "PCB验证",
-          "as_of": "20261224",
-          "price": 115.71,
-          "daily_change_pct": 1.41,
+          "as_of": "20261225",
+          "price": 109.48,
+          "daily_change_pct": -5.38,
           "returns": {
-            "5": -12.00760456273765,
-            "10": -11.231300345224394,
-            "20": -6.45917542441391
+            "5": -15.433338482929093,
+            "10": -14.133333333333331,
+            "20": -23.09637538634448
           },
           "relative_returns": {
-            "5": -10.459312599110227,
-            "10": -9.10572008624565,
-            "20": -7.646343901302022
+            "5": -12.981156040555375,
+            "10": -11.944988115728217,
+            "20": -18.67542392070297
           },
-          "ma20": 129.8655,
+          "ma20": 128.2215,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.7004777302990275,
+          "volume_ratio_5_20": 0.7096252665274025,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -5013,7 +5122,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -10.900123589405965,
+            "deviation_from_ma20_pct": -14.616503472506553,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -5120,22 +5229,22 @@
           "code": "002916",
           "name": "深南电路",
           "role": "高端PCB验证",
-          "as_of": "20261224",
-          "price": 178.41,
-          "daily_change_pct": 0.7,
+          "as_of": "20261225",
+          "price": 173.44,
+          "daily_change_pct": -2.79,
           "returns": {
-            "5": -18.38517840805124,
-            "10": -21.172624044536747,
-            "20": -12.74514598718639
+            "5": -20.198766908990528,
+            "10": -21.74344628434779,
+            "20": -22.88813800462386
           },
           "relative_returns": {
-            "5": -16.836886444423815,
-            "10": -19.047043785558003,
-            "20": -13.932314464074501
+            "5": -17.74658446661681,
+            "10": -19.555101066742676,
+            "20": -18.467186538982347
           },
-          "ma20": 222.74300000000002,
+          "ma20": 220.169,
           "above_ma20": false,
-          "volume_ratio_5_20": 0.9398849880970742,
+          "volume_ratio_5_20": 0.9407332948855156,
           "is_chase": false,
           "signal_score": 0,
           "data_ready": true,
@@ -5145,7 +5254,7 @@
             "pullback_candidate": false,
             "double_drop_observed": false,
             "down_days_last_5": 3,
-            "deviation_from_ma20_pct": -19.903206834782697,
+            "deviation_from_ma20_pct": -21.22415053890421,
             "overextended": false,
             "status": "等待：趋势未确认",
             "note": "梅森规则仅作公开研究标签；需再核对板块广度、产业/财务证据，不能单独触发交易。"
@@ -5243,32 +5352,32 @@
         {
           "symbol": "NVDA",
           "as_of": "2026-12-24",
-          "price": 142.6132049560547,
-          "return_20d": -4.478766215018104,
+          "price": 141.8300018310547,
+          "return_20d": -5.003349677168789,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "AVGO",
           "as_of": "2026-12-24",
-          "price": 399.5899963378906,
-          "return_20d": 32.81593292340277,
+          "price": 398.3800048828125,
+          "return_20d": 32.4137553278464,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "ANET",
           "as_of": "2026-12-24",
-          "price": 234.8574981689453,
-          "return_20d": 43.214519362117684,
+          "price": 234.5399932861328,
+          "return_20d": 43.02090702467207,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         },
         {
           "symbol": "MU",
           "as_of": "2026-12-24",
-          "price": 775.0,
-          "return_20d": 28.898128898128906,
+          "price": 760.1900024414062,
+          "return_20d": 26.43492764098232,
           "above_ma20": true,
           "source": "Yahoo Finance chart"
         }
@@ -5309,8 +5418,8 @@
       "source": "GitHub REST API",
       "latest_tag": "v1.20.94",
       "release_at": "2026-12-23T11:00:51Z",
-      "pushed_at": "2026-12-23T11:00:04Z",
-      "updated_at": "2026-12-24T14:49:21Z"
+      "pushed_at": "2026-12-25T07:55:28Z",
+      "updated_at": "2026-12-25T14:04:12Z"
     },
     {
       "repo": "ranaroussi/yfinance",
@@ -5319,7 +5428,7 @@
       "latest_tag": "1.9.0",
       "release_at": "2026-12-17T21:54:00Z",
       "pushed_at": "2026-12-23T22:17:48Z",
-      "updated_at": "2026-12-24T13:54:10Z"
+      "updated_at": "2026-12-25T15:05:21Z"
     },
     {
       "repo": "vnpy/vnpy",
@@ -5328,7 +5437,7 @@
       "latest_tag": "4.6.0",
       "release_at": "2026-12-22T01:22:04Z",
       "pushed_at": "2026-12-22T10:12:54Z",
-      "updated_at": "2026-12-24T13:05:32Z"
+      "updated_at": "2026-12-25T13:44:27Z"
     },
     {
       "repo": "simonlin1212/a-stock-data",
@@ -5337,7 +5446,7 @@
       "latest_tag": "v3.11.2",
       "release_at": "2026-12-18T15:13:33Z",
       "pushed_at": "2026-12-18T15:13:30Z",
-      "updated_at": "2026-12-24T14:54:58Z"
+      "updated_at": "2026-12-25T14:55:44Z"
     }
   ],
   "disclaimer": "全市场行业初筛与公开行情研究，不连接券商、不自动下单、不提供目标价、固定仓位、买入金额或收益承诺；覆盖不足时只作观察，相关性不等于因果。"
