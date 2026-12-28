@@ -30,6 +30,7 @@ from tools.decision_state import public_market_gate
 from emailer import EmailNotifier
 from monitor import load_digital_infra_watchlist, run_broad_market_scan
 from tools.a_stock_market_data import snapshot
+from tools.event_watch import build_events, render_events
 from tools.theme_watch_report import a_share_metric, clean_bars, return_over_days
 
 BEIJING_TZ = ZoneInfo("Asia/Shanghai")
@@ -278,7 +279,9 @@ def build_report(config: dict[str, Any]) -> dict[str, Any]:
     if decision["open"]:
         for module in modules:
             final_candidates.extend(module.get("backtest_candidates") or [])
+    events = build_events(config.get("event_watch", [])) if is_trading else []
     return {
+        "event_watch": events,
         "generated_at": now_beijing().isoformat(timespec="seconds"), "as_of_date": now_beijing().date().isoformat(), "a_share_trading_day": is_trading,
         "skip_reason": "A股非交易日或行情时间未更新，跳过邮件发送。" if config.get("skip_if_not_a_share_trading_day") and not is_trading else "",
         "market_gate": {"decision": decision, "status": gate, "benchmark": benchmark_info, "breadth": breadth, "breadth_ok": breadth_ok},
@@ -328,6 +331,7 @@ def render_html(report: dict[str, Any]) -> str:
     research = report.get("hithink_research") or []
     if research:
         brief += "<h3>同花顺盘后研究</h3><ul>" + "".join(f"<li>{html.escape(line)}</li>" for line in research) + "</ul>"
+    brief += render_events(report.get("event_watch") or [])
     return f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'></head><body style='margin:0;background:#f4f6f8;color:#172033;font:14px Arial,'Microsoft YaHei',sans-serif;line-height:1.55'><main style='max-width:980px;margin:0 auto;padding:20px'><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:20px'><h1>全市场观察日报</h1>{brief}<p>{html.escape(report.get('generated_at') or '-')} | A股交易日：{'是' if report.get('a_share_trading_day') else '否'}</p><p style='background:#eef5ff;padding:10px;border-radius:6px'><strong>市场总闸门：{html.escape(str(gate.get('status') or '-'))}</strong><br>基准 {html.escape(str(benchmark.get('name') or benchmark.get('code') or '-'))}：20日 {html.escape(pct(benchmark.get('return_20d')))}，{'MA20上方' if benchmark.get('above_ma20') else 'MA20下方' if benchmark.get('ma20') else '数据不足'}；上涨 {breadth.get('advancers', 0)}、下跌 {breadth.get('decliners', 0)}、平盘 {breadth.get('flat', 0)}。</p></section><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>全市场行业漏斗</h2><p>读取 {report.get('market_scan', {}).get('scanned_count', 0)} 行，目标 {report.get('market_scan', {}).get('min_rows_target', 0)} 行；缺口估算 {report.get('market_scan', {}).get('missing_estimate', 0)}。重点研究只保留前5个行业，其他行业只进入观察或等待。</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>行业</th><th>分类</th><th>平均涨跌</th><th>上涨/样本</th><th>上涨比例</th><th>成交额</th></tr>{sector_rows or '<tr><td colspan=6>行业广度不可用</td></tr>'}</table></section><section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>最终通过筛选</h2><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>代码</th><th>名称</th><th>结果</th><th>样本数</th><th>5日平均净收益（小数）</th></tr>{final_rows}</table><h2>初筛观察池</h2><p>以下仅为行情初筛，不代表通过市场闸门或回测。</p><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>代码</th><th>名称</th><th>行业</th><th>当日</th><th>成交额</th><th>状态</th></tr>{candidate_rows}</table></section>{''.join(module_sections)}<section style='background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin-top:14px'><h2>GitHub组件更新</h2><table style='border-collapse:collapse;width:100%;font-size:13px'><tr><th>仓库</th><th>最新Release</th><th>发布日期</th><th>最近推送</th><th>错误/备注</th></tr>{component_rows}</table></section><p style='color:#5d6b82;font-size:12px'>{html.escape(str(report.get('disclaimer') or ''))}</p></main></body></html>"""
 
 
@@ -392,6 +396,7 @@ def main() -> int:
     old = [json.loads(line) for line in history.read_text(encoding="utf-8").splitlines() if line.strip()] if history.exists() else []
     old = [item for item in old if item.get("as_of_date") != report.get("as_of_date")][-364:]
     old.append({"as_of_date": report.get("as_of_date"), "generated_at": report.get("generated_at"), "market_gate": report.get("market_gate"), "sector_funnel": report.get("sector_funnel"), "modules": [{"id": item.get("id"), "status": item.get("status")} for item in report.get("modules") or []]})
+    old[-1]["event_watch"] = report.get("event_watch", [])
     history.write_text("\n".join(json.dumps(item, ensure_ascii=False, sort_keys=True) for item in old) + "\n", encoding="utf-8")
     print(f"whole_market_report={output}")
     if args.email and not report.get("skip_reason"):

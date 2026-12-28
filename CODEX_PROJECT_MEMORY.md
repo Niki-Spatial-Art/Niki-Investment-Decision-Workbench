@@ -7,6 +7,7 @@ Niki Smart Tools is a local-first A-share/ETF research and decision-discipline w
 ## Important Paths
 
 - Main radar: `monitor.py`
+- Event research: `python -m tools.event_watch` reads public `event_watch` entries from `watchlists/whole_market_watchlist.json`. The whole-market report saves active observations and dated evidence in its snapshot and history. Keep news and market comparisons separate from trade eligibility.
 - Dashboard generator: `tools/local_dashboard.py`
 - Local market route: `tools/a_stock_market_data.py` and `tools/a_stock_radar_snapshot.py`
 - Private runtime data: `data/` and `portfolio.local.json` (ignored by Git)

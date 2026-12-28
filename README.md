@@ -61,6 +61,12 @@ python -m venv .venv-a-stock
 
 星耀用于可选的本地研究，iFind 默认关闭，期权用于研究与仿真。这三项均独立于默认行情刷新和云端任务。
 
+## 事件跟踪
+
+[全市场日报](docs/whole_market_watch.md#事件跟踪)按观察期限跟踪重大消息，把报道来源、待核实新闻、个股相对表现、资金变化和公告证据放在一起。首个案例为[银企直联与企业支付安全](watchlists/whole_market_watchlist.json)，覆盖金蝶国际、用友网络、拉卡拉、银行 ETF 和四家网络安全公司。
+
+在仓库根目录运行 `python -m tools.event_watch` 可随时查看当前事件。事件用于研究，调仓仍按五项决策检查执行。
+
 ## 盘中与盘后任务
 
 以下是 GitHub Actions 的北京时间计划。定时任务可能延迟，实际执行情况见[运行记录](https://github.com/Niki-Spatial-Art/Niki-Investment-Decision-Workbench/actions)。
